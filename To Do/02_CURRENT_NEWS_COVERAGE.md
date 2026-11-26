@@ -1,6 +1,6 @@
 # News coverage work for the current 50 companies
 
-**Use the 50 tickers in [`final_dataset/dataset_summary.csv`](../final_dataset/dataset_summary.csv).**
+**Use the 50 tickers in [`data/quantitative_dataset/dataset_summary.csv`](../data/quantitative_dataset/dataset_summary.csv).**
 The qualitative branch's `company_day_news_window_5session.csv` has an exact
 company-date match to the current quantitative price grid. That means the
 tables can join by `ticker` and `prediction_date`; it does **not** mean every

@@ -24,7 +24,7 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("final_dataset/quant_dataset_30day.csv"))
+    parser.add_argument("--data", type=Path, default=Path("data/quantitative_dataset/quant_dataset_30day.csv"))
     parser.add_argument("--results", type=Path, default=Path("results/price_only/dev_2020_2021_seed42"))
     args = parser.parse_args()
 

@@ -86,7 +86,7 @@ a separate evaluation entry point after the team freezes the settings.
 
 ## Proposed comparison dates for Dhruv and Aaditya
 
-Use the 50 tickers in the [current dataset summary](../final_dataset/dataset_summary.csv).
+Use the 50 tickers in the [current dataset summary](../data/quantitative_dataset/dataset_summary.csv).
 Use eligible 2020 dates for fitting the news model and eligible 2021 dates
 for comparing forecasts. Keep outcomes within their respective year.
 Dhruv's draft split also skips the first five sessions of 2021. To match
@@ -106,6 +106,8 @@ python -m fusion.run --news data_local/news_predictions.csv --news-model finbert
 ```
 
 ## Simulator handoff for Bryce
+
+This checkout includes the simulator. Follow the [learning guide](../LEARNING_GUIDE.md#4-connect-the-forecast-to-the-simulator) for commands that run both sides of the replay from this branch.
 
 Generate the audited daily price export, then prepare inputs for the
 [simulator on quant_model](https://github.com/theGeekyBoi/BullsEye/tree/quant_model/Quant_Sim/bullseye_sim_project).

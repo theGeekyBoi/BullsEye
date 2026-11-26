@@ -37,7 +37,7 @@ def audit(snapshot: Path, built: Path, original: Path, archive: Path, output: Pa
         samples.extend(chunk.loc[chosen].to_dict("records"))
     lookup = {(row["ticker"], row["prediction_date"]): row for row in samples}
     original_tickers = set(pd.read_csv(original).ticker)
-    current = pd.read_csv("final_dataset/quant_dataset_30day.csv", usecols=["ticker"])
+    current = pd.read_csv("data/quantitative_dataset/quant_dataset_30day.csv", usecols=["ticker"])
     current_tickers = set(current.ticker)
     source["ticker"] = source.ticker.astype(str)
     if source.duplicated(["ticker", "date"]).any():

@@ -1,7 +1,7 @@
 # Price-only development run
 
 This pipeline trains the first BullsEye price-only models using
-[`final_dataset/quant_dataset_30day.csv`](../final_dataset/quant_dataset_30day.csv).
+[`data/quantitative_dataset/quant_dataset_30day.csv`](../data/quantitative_dataset/quant_dataset_30day.csv).
 The dataset CSV is stored with Git LFS. Run `git lfs pull` if a fresh checkout
 contains only an LFS pointer.
 
@@ -13,7 +13,7 @@ From the repository root:
 ```powershell
 python -m pip install -r requirements-price-only.txt
 python -m unittest discover -s price_only/tests -v
-python -m price_only.train --data final_dataset/quant_dataset_30day.csv
+python -m price_only.train --data data/quantitative_dataset/quant_dataset_30day.csv
 python -m price_only.verify_results
 ```
 

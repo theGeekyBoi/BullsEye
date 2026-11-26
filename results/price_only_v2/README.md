@@ -2,7 +2,7 @@
 
 **Archived experiment.** These results use the earlier `COMPANIES.csv` group.
 The current project uses the different 50 tickers in
-[`final_dataset/dataset_summary.csv`](../../final_dataset/dataset_summary.csv).
+[`data/quantitative_dataset/dataset_summary.csv`](../../data/quantitative_dataset/dataset_summary.csv).
 Do not compare the scores below directly with current news or fusion models.
 See the [shared experiment contract](../../EXPERIMENT_CONTRACT.md).
 

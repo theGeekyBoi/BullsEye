@@ -17,7 +17,7 @@ import pandas as pd
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-QUANT_DATASET_PATH = REPO_ROOT / "final_dataset/quant_dataset_30day.csv"
+QUANT_DATASET_PATH = REPO_ROOT / "data/quantitative_dataset/quant_dataset_30day.csv"
 NASDAQ_NEWS_PATH = REPO_ROOT / "data/raw/nasdaq_exteral_data.csv"
 OUTPUT_DIR = REPO_ROOT / "data/qualitative_dataset"
 

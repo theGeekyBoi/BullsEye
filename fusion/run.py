@@ -15,7 +15,7 @@ from fusion.evaluate import evaluate, read_targets
 PRICE = Path("results/price_refinement/predictions_2020_2021.csv")
 TARGETS = Path("data_local/price_current_50_2017_2023.csv")
 COVERAGE = Path("data/qualitative_dataset/company_day_news_window_5session.csv")
-UNIVERSE = Path("final_dataset/dataset_summary.csv")
+UNIVERSE = Path("data/quantitative_dataset/dataset_summary.csv")
 TREND = "price_trend_shrunk"
 DEMO_SEED = 42
 

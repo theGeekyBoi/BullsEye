@@ -1,4 +1,4 @@
-"""Prepare 2021 development inputs for the simulator on the quant_model branch."""
+"""Prepare 2021 development inputs for the BullsEye simulator."""
 
 import argparse
 from pathlib import Path

@@ -12,7 +12,7 @@ from price_only_v2.build_dataset import sha256
 
 SOURCE = Path("data_local/replay_source_2016_2026.csv")
 OUTPUT = Path("data_local/daily_prices_replay.csv")
-UNIVERSE = Path("final_dataset/dataset_summary.csv")
+UNIVERSE = Path("data/quantitative_dataset/dataset_summary.csv")
 SOURCE_COLUMNS = {
     "Date": "date", "Open": "open", "High": "high", "Low": "low", "Close": "close",
     "Adj Close": "adjusted_close", "Volume": "volume", "Dividends": "dividend",

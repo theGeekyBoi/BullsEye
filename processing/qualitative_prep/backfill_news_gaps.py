@@ -196,7 +196,7 @@ def build(gaps_path, folder, output, include_issuer=False):
     keys = ["ticker", "month"]
     if gaps.duplicated(keys).any() or not gaps.month.str.fullmatch(r"202[0-3]-(0[1-9]|1[0-2])").all():
         raise ValueError("Expected unique requested ticker-months in 2020–2023")
-    universe = set(pd.read_csv(ROOT / "final_dataset/dataset_summary.csv").ticker)
+    universe = set(pd.read_csv(ROOT / "data/quantitative_dataset/dataset_summary.csv").ticker)
     if not set(gaps.ticker).issubset(universe):
         raise ValueError("Tracker contains tickers outside the project universe")
     grid = pd.read_csv(BASE / "company_day_news_window_5session.csv", usecols=[

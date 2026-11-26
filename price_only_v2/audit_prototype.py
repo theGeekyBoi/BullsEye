@@ -12,7 +12,7 @@ from price_only.data import WINDOW_COLUMNS
 
 
 def main() -> None:
-    path = Path("final_dataset/quant_dataset_30day.csv")
+    path = Path("data/quantitative_dataset/quant_dataset_30day.csv")
     source = pd.read_csv(path)
     source["prediction_date"] = pd.to_datetime(source.prediction_date)
     source["entry_date"] = pd.to_datetime(source.entry_date)

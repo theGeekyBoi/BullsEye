@@ -1,7 +1,7 @@
 # Current 50-company price-only development run
 
 This run uses the **same 50 tickers as the qualitative preparation branch**.
-[`final_dataset/dataset_summary.csv`](../../final_dataset/dataset_summary.csv)
+[`data/quantitative_dataset/dataset_summary.csv`](../../data/quantitative_dataset/dataset_summary.csv)
 defines the company list; [`CURRENT_COMPANIES.csv`](../../CURRENT_COMPANIES.csv)
 adds broad manually assigned business-area labels for the price model. The
 earlier `results/price_only_v2/` run uses a different 50 and is archived.

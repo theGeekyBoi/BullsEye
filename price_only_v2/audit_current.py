@@ -40,10 +40,10 @@ def development_rows(path: Path) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prototype", type=Path, default=Path("final_dataset/quant_dataset_30day.csv"))
+    parser.add_argument("--prototype", type=Path, default=Path("data/quantitative_dataset/quant_dataset_30day.csv"))
     parser.add_argument("--rebuilt", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
     parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
-    parser.add_argument("--summary", type=Path, default=Path("final_dataset/dataset_summary.csv"))
+    parser.add_argument("--summary", type=Path, default=Path("data/quantitative_dataset/dataset_summary.csv"))
     parser.add_argument("--snapshot", type=Path, default=Path("data_local/yahoo_adjusted_current_2016_2024.csv"))
     parser.add_argument("--output", type=Path, default=Path("results/price_only_current/data_audit.json"))
     args = parser.parse_args()
@@ -51,7 +51,7 @@ def main() -> None:
     actual = set(pd.read_csv(args.summary).ticker)
     chosen = set(pd.read_csv(args.companies).ticker)
     if len(actual) != 50 or chosen != actual:
-        raise ValueError("Current company list does not match final_dataset summary")
+        raise ValueError("Current company list does not match data/quantitative_dataset summary")
     old = development_rows(args.prototype)
     new = development_rows(args.rebuilt)
     if set(old.ticker) != actual or set(new.ticker) != actual:

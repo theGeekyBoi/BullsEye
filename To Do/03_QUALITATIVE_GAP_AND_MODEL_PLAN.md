@@ -3,7 +3,7 @@
 Use the [integration guide](../INTEGRATION_GUIDE.md) to set up the repository
 and the [shared contract](../EXPERIMENT_CONTRACT.md) for company keys, dates,
 and prediction format. The company list remains the 50 tickers in
-[`final_dataset/dataset_summary.csv`](../final_dataset/dataset_summary.csv).
+[`data/quantitative_dataset/dataset_summary.csv`](../data/quantitative_dataset/dataset_summary.csv).
 
 **Starting point:** Price and news company-day grids match exactly. The
 [coverage audit](../results/price_only_current/news_coverage_audit.json)

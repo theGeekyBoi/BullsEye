@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 PRICE_FILE = ROOT / "prototype_yfinance" / "daily_prices.csv"
 CALENDAR_FILE = ROOT / "trading_calendar.csv"
-DATASET_FILE = ROOT / "final_dataset" / "quant_dataset_30day.csv"
+DATASET_FILE = ROOT / "data/quantitative_dataset" / "quant_dataset_30day.csv"
 
 PRICE_COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
 TOLERANCE = 1e-9

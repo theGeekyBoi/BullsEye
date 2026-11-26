@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PRICE_FILE = ROOT / "prototype_yfinance" / "daily_prices.csv"
 CALENDAR_FILE = ROOT / "trading_calendar.csv"
 
-OUTPUT_DIR = ROOT / "final_dataset"
+OUTPUT_DIR = ROOT / "data/quantitative_dataset"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 OUTPUT_FILE = OUTPUT_DIR / "quant_dataset_30day.csv"

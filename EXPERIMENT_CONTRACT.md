@@ -7,7 +7,7 @@ rules before opening final-test outcomes.
 ## Company list and one-example key
 
 The **current 50 companies** are the tickers in
-[`final_dataset/dataset_summary.csv`](final_dataset/dataset_summary.csv). The
+[`data/quantitative_dataset/dataset_summary.csv`](data/quantitative_dataset/dataset_summary.csv). The
 qualitative preparation branch uses the same 50-ticker quantitative grid; the
 two lists match exactly. `COMPANIES.csv` describes an earlier, different
 proposal and is **not the current company list**. Only 23 tickers overlap.
@@ -54,7 +54,7 @@ when comparing them. Report these different training-data amounts clearly.
 ## Price company-day table
 
 **Key:** unique `ticker` + `prediction_date`. The current
-[`quant_dataset_30day.csv`](final_dataset/quant_dataset_30day.csv) has these keys,
+[`quant_dataset_30day.csv`](data/quantitative_dataset/quant_dataset_30day.csv) has these keys,
 `entry_date`, `exit_date`, 30 completed sessions of company `open`, `high`,
 `low`, `close`, and `volume` (150 input fields), plus
 `target_company_return`, `target_spy_return`, and `target_excess_return`.
@@ -122,7 +122,7 @@ separate comparison on the same news-covered keys for every method.
 ## Checks before joining or comparing models
 
 1. Confirm price and news use exactly the 50 tickers in
-   `final_dataset/dataset_summary.csv`, with no duplicate company-date keys.
+   `data/quantitative_dataset/dataset_summary.csv`, with no duplicate company-date keys.
 2. Check eligible dates and count missing news rows separately from covered
    days with zero eligible articles.
 3. Check that each accepted `article_id` exists in the article table and was

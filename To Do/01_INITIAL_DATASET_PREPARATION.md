@@ -2,7 +2,7 @@
 
 > **Archived handoff.** This was written for the earlier 50-company proposal
 > in `COMPANIES.csv` and its 2017–2023 plan. The current project uses the 50
-> tickers in [`final_dataset/dataset_summary.csv`](https://github.com/theGeekyBoi/BullsEye/blob/main/final_dataset/dataset_summary.csv),
+> tickers in [`data/quantitative_dataset/dataset_summary.csv`](https://github.com/theGeekyBoi/BullsEye/blob/main/data/quantitative_dataset/dataset_summary.csv),
 > matching the qualitative preparation branch. Use the
 > [current experiment contract](https://github.com/theGeekyBoi/BullsEye/blob/main/EXPERIMENT_CONTRACT.md)
 > for company keys and dates. Do not follow this handoff's old company-list or

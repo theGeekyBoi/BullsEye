@@ -12,7 +12,7 @@ From the repo root, set up the dependencies and download the tracked data.
 
 ```bash
 python -m pip install -r requirements-price-only-v2.txt -r requirements.txt
-git lfs pull --include="final_dataset/quant_dataset_30day.csv,data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv"
+git lfs pull --include="data/quantitative_dataset/quant_dataset_30day.csv,data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv"
 ```
 
 Prepare the new headlines. This checks dates and requested months, removes known duplicates, and makes each new story available starting on the next trading session for up to five sessions.
@@ -25,12 +25,12 @@ Give Aaditya both outputs in `data_local/verified_news`: `verified_headlines_pre
 
 ## 2. Confirm dates and try the comparison
 
-Use the [current 50 companies](../final_dataset/dataset_summary.csv). Aaditya trains on eligible 2020 rows. Agree on the proposed January 11–December 23, 2021 validation window. It covers 242 sessions and 12,100 price predictions before the news filter. Keep 2022–2023 outcomes reserved.
+Use the [current 50 companies](../data/quantitative_dataset/dataset_summary.csv). Aaditya trains on eligible 2020 rows. Agree on the proposed January 11–December 23, 2021 validation window. It covers 242 sessions and 12,100 price predictions before the news filter. Keep 2022–2023 outcomes reserved.
 
 Run this demo with made-up news to check the files and commands.
 
 ```bash
-python -m fusion.run --demo --validation-only --validation-start 2021-01-11 --targets final_dataset/quant_dataset_30day.csv --coverage "To Do/dhruv_news_comparison/headline_eligibility_2020_2021.csv" --coverage-flag include_in_headline_comparison --output data_local/dhruv_demo
+python -m fusion.run --demo --validation-only --validation-start 2021-01-11 --targets data/quantitative_dataset/quant_dataset_30day.csv --coverage "To Do/dhruv_news_comparison/headline_eligibility_2020_2021.csv" --coverage-flag include_in_headline_comparison --output data_local/dhruv_demo
 ```
 
 ## 3. Run the comparison with Aaditya’s forecasts
@@ -38,7 +38,7 @@ python -m fusion.run --demo --validation-only --validation-start 2021-01-11 --ta
 Ask Aaditya for the news predictions, the exact model name, and the eligibility CSV used for that run. Save them as `data_local/news_predictions.csv` and `data_local/news_eligibility.csv`. Replace `headline_model` below with the actual model name.
 
 ```bash
-python -m fusion.run --news data_local/news_predictions.csv --news-model headline_model --validation-only --validation-start 2021-01-11 --targets final_dataset/quant_dataset_30day.csv --coverage data_local/news_eligibility.csv --coverage-flag include_in_headline_comparison --output data_local/dhruv_comparison
+python -m fusion.run --news data_local/news_predictions.csv --news-model headline_model --validation-only --validation-start 2021-01-11 --targets data/quantitative_dataset/quant_dataset_30day.csv --coverage data_local/news_eligibility.csv --coverage-flag include_in_headline_comparison --output data_local/dhruv_comparison
 ```
 
 - In `comparison_metrics.csv`, look at the `matched_news` rows. Compare the daily ranking score for price, news, and combined. All three use the same company-days.

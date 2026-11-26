@@ -15,9 +15,9 @@ def main() -> None:
     parser.add_argument("--news", type=Path, required=True,
                         help="Materialized qualitative company_day_news_window_5session.csv")
     parser.add_argument("--price-grid", type=Path,
-                        default=Path("final_dataset/quant_dataset_30day.csv"))
+                        default=Path("data/quantitative_dataset/quant_dataset_30day.csv"))
     parser.add_argument("--summary", type=Path,
-                        default=Path("final_dataset/dataset_summary.csv"))
+                        default=Path("data/quantitative_dataset/dataset_summary.csv"))
     parser.add_argument("--links", type=Path,
                         default=Path("data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv"))
     parser.add_argument("--output", type=Path,

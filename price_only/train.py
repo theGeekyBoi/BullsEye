@@ -248,7 +248,7 @@ def validate_prediction_set(keys: pd.DataFrame, predictions: dict[str, np.ndarra
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("final_dataset/quant_dataset_30day.csv"))
+    parser.add_argument("--data", type=Path, default=Path("data/quantitative_dataset/quant_dataset_30day.csv"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--train-year", type=int, default=2020)

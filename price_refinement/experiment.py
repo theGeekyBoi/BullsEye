@@ -22,7 +22,7 @@ DATA = Path("data_local/price_current_50_2017_2023.csv")
 OUT = Path("results/price_refinement")
 MODEL = Path("models/price_refinement/candidate_2021.joblib")
 COLUMNS = ["ticker", "prediction_date", "model_name", "predicted_excess_return"]
-TICKERS = Path("final_dataset/dataset_summary.csv")
+TICKERS = Path("data/quantitative_dataset/dataset_summary.csv")
 CONFIGS = (
     ("ridge_base", "ridge", "base", 42),
     ("ridge_peer", "ridge", "peer", 42),

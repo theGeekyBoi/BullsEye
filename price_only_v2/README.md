@@ -1,7 +1,7 @@
 # Price-only rebuild for the original 50 companies
 
 **Archived experiment (November 5, 2026).** The project now uses the 50
-companies in [`final_dataset/dataset_summary.csv`](../final_dataset/dataset_summary.csv)
+companies in [`data/quantitative_dataset/dataset_summary.csv`](../data/quantitative_dataset/dataset_summary.csv)
 because they match the qualitative preparation branch. This rebuild uses the
 earlier 50 in [`COMPANIES.csv`](../COMPANIES.csv), with only 23 overlapping.
 Its saved models, predictions, and 2021 validation results must not be used

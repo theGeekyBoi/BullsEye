@@ -2,12 +2,20 @@
 
 BullsEye is an advanced machine learning course project that compares price history, financial news, and combinations of both for short-term stock prediction. At the close of a trading day, the planned system will rank 50 companies by their expected five-trading-day performance relative to an S&P 500 tracking benchmark.
 
-## Start here
+## Learning lab
+
+BullsEye predicts how a stock will perform relative to SPY over the next five trading sessions. This checkout brings the preparation code, price models, forecast comparison, and portfolio simulator together.
+
+- [Learning guide](LEARNING_GUIDE.md) walks through the system in order and includes commands.
+- [Data map](data/README.md) explains the tables and how to join them.
+- [Experiment contract](EXPERIMENT_CONTRACT.md) defines timing, targets, and the prediction format.
+
+## Project references
 
 - [Team setup and integration checks](INTEGRATION_GUIDE.md)
 - [Original one-page rule sheet (archived)](PROJECT_RULES.pdf) and [current text rules](PROJECT_RULES.md)
 - [Initial FNSPID data audit](DATA_AUDIT.md)
-- [Current 50-company list and date counts](final_dataset/dataset_summary.csv)
+- [Current 50-company list and date counts](data/quantitative_dataset/dataset_summary.csv)
 - [Shared price, news, and prediction contract](EXPERIMENT_CONTRACT.md)
 - [Current news-coverage follow-up for the team](To%20Do/02_CURRENT_NEWS_COVERAGE.md)
 - [Detailed news-data and qualitative-model workplan](To%20Do/03_QUALITATIVE_GAP_AND_MODEL_PLAN.md)
@@ -17,7 +25,7 @@ The current company group is the one used in the qualitative preparation branch.
 
 ## Current development work
 
-- [Quantitative data preparation scripts](processing/quantitative_prep/README.md) and [30-session dataset](final_dataset/dataset_summary.csv)
+- [Quantitative data preparation scripts](processing/quantitative_prep/README.md) and [30-session dataset](data/quantitative_dataset/dataset_summary.csv)
 - [Qualitative data preparation scripts and outputs](processing/qualitative_prep/README.md)
 - [Prepared news tables](data/qualitative_dataset) (Git LFS)
 - [Price-only training instructions](price_only/README.md)

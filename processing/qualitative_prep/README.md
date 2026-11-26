@@ -3,7 +3,7 @@
 This directory prepares FNSPID Nasdaq news data for the qualitative/news side of the BullsEye model.
 
 The authoritative 50 tickers are in
-[`final_dataset/dataset_summary.csv`](../../final_dataset/dataset_summary.csv).
+[`data/quantitative_dataset/dataset_summary.csv`](../../data/quantitative_dataset/dataset_summary.csv).
 The [shared contract](../../EXPERIMENT_CONTRACT.md) defines the company-date
 key and train/validation/test dates. The current output has all 50 keys but
 uneven usable news coverage: see the
@@ -18,7 +18,7 @@ Expected local files:
 ```text
 data/raw/nasdaq_exteral_data.csv
 data/raw/trading_calendar.csv
-final_dataset/quant_dataset_30day.csv
+data/quantitative_dataset/quant_dataset_30day.csv
 ```
 
 The raw Nasdaq file is large, so the scripts use DuckDB to scan/filter it instead of loading the full file into pandas.

@@ -6,8 +6,8 @@ before changing data or model code.
 
 ## One company list and one price location
 
-- **Company list:** the 50 tickers in [`final_dataset/dataset_summary.csv`](final_dataset/dataset_summary.csv).
-- **Price examples:** `final_dataset/quant_dataset_30day.csv` (Git LFS).
+- **Company list:** the 50 tickers in [`data/quantitative_dataset/dataset_summary.csv`](data/quantitative_dataset/dataset_summary.csv).
+- **Price examples:** `data/quantitative_dataset/quant_dataset_30day.csv` (Git LFS).
 - **News tables:** `data/qualitative_dataset/` (Git LFS).
 - **Broad price-model business-area labels:** `CURRENT_COMPANIES.csv`, whose
   ticker set is checked against the price summary.
@@ -16,7 +16,7 @@ before changing data or model code.
 
 The qualitative branch had moved the price CSVs to
 `data/quantitative_dataset/`. The integration branch keeps the original
-`final_dataset/` location so existing price code and the shared contract use
+`data/quantitative_dataset/` location so existing price code and the shared contract use
 one path. Qualitative scripts and notebook inputs have been updated to that
 path. The quantitative scripts now live under `processing/quantitative_prep/`
 and resolve the repository root correctly from there.
