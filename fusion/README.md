@@ -1,11 +1,8 @@
 # Price and news fusion
 
-[Dhruv’s gap search and 2021 comparison handoff](../To%20Do/05_DHRUV_SMALL_GAPS_AND_COMPARISON.md)
-includes the exact dates, input files, and commands.
-
 This pipeline joins price and news forecasts by ticker and prediction date.
 It averages their five-session excess-return predictions when the news
-coverage flag is true and a finite news forecast is present. Otherwise,
+window contains a usable article body and a finite news forecast is present. Otherwise,
 it uses the price forecast. The exported file uses the
 [shared prediction format](../EXPERIMENT_CONTRACT.md).
 
@@ -16,12 +13,12 @@ described in the [price handoff](../results/price_refinement/README.md#reproduce
 The default news eligibility file is the Git LFS company-day news grid.
 
 ```powershell
-python -m fusion.run --demo --output data_local/fusion_demo
+python -m fusion.run --demo --validation-only --targets data/quantitative_dataset/quant_dataset_30day.csv --output data_local/fusion_demo
 ```
 
 The demo uses the saved scaled trend price forecasts and seeded random news
 forecasts. It omits about a quarter of the news forecasts before applying the
-real coverage flag. It uses no outcomes to generate synthetic forecasts.
+as-of full-text gate. It uses no outcomes to generate synthetic forecasts.
 The demo checks data flow and fallback behavior. Its metrics do not measure
 whether actual news helps.
 
@@ -41,12 +38,11 @@ prediction close and use the agreed development splits. The runner can
 verify keys and schema. Forecast provenance comes from the training run
 that produced the CSV.
 
-Use --coverage to pass a revised eligibility file with one row per
-company-day. The default flag is include_in_multimodal_comparison.
-Use --coverage-flag if the revised file uses a different name. A true flag
-and an available forecast are both required. For a covered day with zero
-articles, the news team's forecast policy determines whether there is a
-news forecast to combine.
+By default, the runner joins window article IDs to the unique-articles table
+and requires at least one usable body. Use --articles with another article table.
+For a headline experiment or another explicit eligibility policy, pass --coverage
+with one Boolean flag per company-day and name that column with --coverage-flag.
+The news forecast must also exist to blend.
 
 The default price signal is price_trend_shrunk. Pass --price-model to
 choose a different signal from the saved file. Pass --price with a
@@ -107,7 +103,7 @@ python -m fusion.run --news data_local/news_predictions.csv --news-model finbert
 
 ## Simulator handoff for Bryce
 
-This checkout includes the simulator. Follow the [learning guide](../LEARNING_GUIDE.md#4-connect-the-forecast-to-the-simulator) for commands that run both sides of the replay from this branch.
+This checkout includes the simulator under simulator/.
 
 Generate the audited daily price export, then prepare inputs for the
 [simulator on quant_model](https://github.com/theGeekyBoi/BullsEye/tree/quant_model/Quant_Sim/bullseye_sim_project).

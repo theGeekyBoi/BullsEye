@@ -118,10 +118,10 @@ def fetch(tickers: list[str], start: str, end: str, output: Path, archive: Path)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--companies", type=Path, default=Path("COMPANIES.csv"))
+    parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
     parser.add_argument("--start", default="2016-11-01")
     parser.add_argument("--end", default="2024-01-10")
-    parser.add_argument("--output", type=Path, default=Path("data_local/yahoo_adjusted_2016_2024.csv"))
+    parser.add_argument("--output", type=Path, default=Path("data_local/yahoo_adjusted_current_2016_2024.csv"))
     parser.add_argument("--fnspid-archive", type=Path, default=Path("data_local/full_history.zip"))
     args = parser.parse_args()
     tickers = sorted(set(pd.read_csv(args.companies)["ticker"].astype(str).str.upper())) + ["SPY"]

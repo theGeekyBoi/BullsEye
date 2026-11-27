@@ -27,10 +27,7 @@ The existing price file contains 83,862 company-day rows from 2020-02-13 to
 2026-10-21. PLTR begins on 2020-11-10, so a complete 50-company ranking is
 not available for earlier dates. The current news preparation covers
 2020–2023; 2024–2026 price rows do not have equivalent audited news coverage.
-Its company-day grid has all 50 ticker keys, but its **full-text coverage flag
-is true for only 29 tickers at some point in 2021 and 38 across 2020–2023**.
-See the [coverage audit](results/price_only_current/news_coverage_audit.json).
-Having a row in this grid does not mean that usable news text exists.
+Its company-day grid matches all 50 price tickers. Usable text coverage is based on the stories available in each prediction window.
 
 | Period | Current use |
 | --- | --- |
@@ -79,21 +76,17 @@ frozen.
 | Table | One row represents | Required fields and checks |
 | --- | --- | --- |
 | **Unique articles** (`nasdaq_unique_articles_2020_2023.csv`) | One distinct story, even when tagged to multiple companies. | `article_id` (unique), source time (`Date`), `eligible_trading_date`, `eligibility_rule`, `Article_title`, `Article`, `Url`, and `original_source_tags`. Keep the original time and the eligibility rule. |
-| **Article-company links** (`nasdaq_article_company_links_2020_2023.csv`) | One possible story-to-company connection. | `article_id`, project `ticker`, `original_source_tag`, `source_tag_match_type`, `match_status`, `match_reason`, `review_queue`, and `eligible_trading_date`. Only `accepted` links feed the model. Deduplicate accepted `article_id` + `ticker` pairs. |
-| **Company-day news** (`company_day_news_window_5session.csv`) | Stories available to one company on one prediction day from that day and the four preceding trading sessions. | Unique `ticker` + `prediction_date`, `article_ids`, `news_count`, `source_coverage_available`, `no_eligible_news`, `news_window_sessions`. Join one-to-one to price company-days. |
+| **Article-company links** (`nasdaq_article_company_links_2020_2023.csv`) | One possible story-to-company connection. | `article_id`, project `ticker`, `original_source_tag`, `source_tag_match_type`, `match_status`, `match_reason`, `review_queue`. Timing and text come from the unique article row. Only `accepted` links feed the model. Deduplicate accepted `article_id` + `ticker` pairs. |
+| **Company-day news** (`company_day_news_window_5session.csv`) | Stories available to one company on one prediction day from that day and the four preceding trading sessions. | Unique `ticker` + `prediction_date`, `article_ids`. Join one-to-one to price company-days. |
 
-`news_count = 0` and `source_coverage_available = true` means the source was
-covered but there was no accepted eligible story. `source_coverage_available
-= false` means source coverage is missing. Do not treat those states as the
-same signal. A story with an unreliable midnight or date-only timestamp
-becomes usable no earlier than the following trading session unless its
-timing is verified.
+A blank article_ids field means the window has no eligible accepted story. A
+body-based model joins IDs to unique articles and only uses stories with a usable
+body. Monthly reports describe source coverage for auditing and backfill. They
+do not determine as-of-close model eligibility.
 
-The current grid has **1,256 company-days in 2020–2023 with article IDs but
-`source_coverage_available = false`**. The qualitative team must resolve this
-flag/link mismatch and confirm which article text is usable before treating
-those rows as covered. Until then, compare price and news models on a clearly
-reported common covered subset; report full-50 price results separately.
+A story with an unreliable date-only or midnight timestamp is deferred to a later
+session. Default fusion eligibility requires a usable body in the window and an
+available news forecast.
 
 ## Prediction output
 

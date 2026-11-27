@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from fusion.combine import KEYS, development_rows
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 
 TARGET = "target_excess_return"
 

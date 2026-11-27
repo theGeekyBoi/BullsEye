@@ -8,13 +8,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from fusion.combine import (ELIGIBLE, FUSION_MODEL, KEYS, PREDICTION_COLUMNS, combine,
-                            export_predictions, read_coverage, read_predictions)
+from fusion.combine import (FUSION_MODEL, KEYS, PREDICTION_COLUMNS, combine,
+                            export_predictions, read_coverage, read_predictions, read_window_coverage)
 from fusion.evaluate import evaluate, read_targets
 
 PRICE = Path("results/price_refinement/predictions_2020_2021.csv")
 TARGETS = Path("data_local/price_current_50_2017_2023.csv")
 COVERAGE = Path("data/qualitative_dataset/company_day_news_window_5session.csv")
+ARTICLES = Path("data/qualitative_dataset/nasdaq_unique_articles_2020_2023.csv")
 UNIVERSE = Path("data/quantitative_dataset/dataset_summary.csv")
 TREND = "price_trend_shrunk"
 DEMO_SEED = 42
@@ -38,7 +39,8 @@ def run(args):
     universe = set(pd.read_csv(UNIVERSE, usecols=["ticker"]).ticker)
     price = read_predictions(args.price, args.price_model, universe)
     trend = price if args.price_model == TREND else read_predictions(args.trend, TREND, universe)
-    coverage = read_coverage(args.coverage, args.coverage_flag, universe)
+    coverage = (read_coverage(args.coverage, args.coverage_flag, universe) if args.coverage_flag
+                else read_window_coverage(args.coverage, args.articles, universe))
     news = synthetic_news(price) if args.demo else read_predictions(args.news, args.news_model, universe)
     joined = combine(price, trend, news, coverage)
     targets, excluded = read_targets(args.targets, universe)
@@ -70,6 +72,8 @@ def run(args):
     daily.to_csv(args.output / "daily_comparison_coverage.csv")
 
     paths = {"price": args.price, "coverage": args.coverage, "targets": args.targets, "universe": UNIVERSE}
+    if not args.coverage_flag:
+        paths["articles"] = args.articles
     if args.price_model != TREND:
         paths["trend"] = args.trend
     if not args.demo:
@@ -85,6 +89,7 @@ def run(args):
         "combined_model": predictions.model_name.iloc[0],
         "blend_weights": {"price": .5, "news": .5},
         "coverage_flag": args.coverage_flag,
+        "coverage_rule": "explicit_flag" if args.coverage_flag else "usable_body_in_eligible_window",
         "cross_year_outcomes_excluded": excluded,
         "synthetic_news_seed": DEMO_SEED if args.demo else None,
         "inputs": {name: {"path": str(path), "sha256": digest(path)} for name, path in paths.items()},
@@ -106,7 +111,8 @@ def main():
     parser.add_argument("--trend", type=Path, default=PRICE, help="CSV containing the scaled trend benchmark")
     parser.add_argument("--targets", type=Path, default=TARGETS)
     parser.add_argument("--coverage", type=Path, default=COVERAGE)
-    parser.add_argument("--coverage-flag", default=ELIGIBLE)
+    parser.add_argument("--articles", type=Path, default=ARTICLES)
+    parser.add_argument("--coverage-flag", help="Optional Boolean column in a custom eligibility file")
     parser.add_argument("--validation-start", default="2021-01-01",
                         help="First allowed validation date in 2021 (YYYY-MM-DD)")
     parser.add_argument("--validation-only", action="store_true",

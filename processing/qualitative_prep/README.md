@@ -1,111 +1,108 @@
-# Qualitative News Preparation
+# Qualitative news preparation
 
-This directory prepares FNSPID Nasdaq news data for the qualitative/news side of the BullsEye model.
+This pipeline starts with FNSPID Nasdaq news, identifies coverage gaps, and fills some of them with Benzinga full-text articles. It builds a five-trading-session article list for each ticker and prediction date in the price grid.
 
-The authoritative 50 tickers are in
-[`data/quantitative_dataset/dataset_summary.csv`](../../data/quantitative_dataset/dataset_summary.csv).
-The [shared contract](../../EXPERIMENT_CONTRACT.md) defines the company-date
-key and train/validation/test dates. The current output has all 50 keys but
-uneven usable news coverage: see the
-[coverage audit](../../results/price_only_current/news_coverage_audit.json).
+## Inputs and setup
 
-The pipeline starts from raw FNSPID news and the quantitative ticker-date grid, then produces three model-facing tables in `data/qualitative_dataset/`.
+Run the commands from the repository root. For a from-scratch run, use a checkout where you can regenerate the baseline tables. The FNSPID builders write directly to `data/qualitative_dataset/`.
 
-## Inputs
+- `data/raw/nasdaq_exteral_data.csv` is the original FNSPID export. Keep the filename spelling. The scripts read `Date`, `Stock_symbol`, `Article_title`, `Url`, `Publisher`, `Author`, `Article`, `Lsa_summary`, `Luhn_summary`, `Textrank_summary`, and `Lexrank_summary`.
+- `data/raw/trading_calendar.csv` needs `date` and `close_et`. Use actual exchange closes, including early closes, with timezone offsets.
+- `data/quantitative_dataset/quant_dataset_30day.csv` is the existing Git LFS price grid. The news code reads `ticker` and `prediction_date` to get the companies and forecast dates.
+- For live Benzinga requests, put `BENZINGA_API_KEY` in the ignored `.env` file. A complete cached replay can run without a key.
 
-Expected local files:
+~~~powershell
+git lfs pull
+if (-not (Test-Path .venv)) { python -m venv .venv }
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+~~~
 
-```text
-data/raw/nasdaq_exteral_data.csv
-data/raw/trading_calendar.csv
-data/quantitative_dataset/quant_dataset_30day.csv
-```
+## 1. Audit FNSPID source coverage
 
-The raw Nasdaq file is large, so the scripts use DuckDB to scan/filter it instead of loading the full file into pandas.
+~~~powershell
+& $py processing/qualitative_prep/audit_nasdaq_coverage.py
+~~~
 
-Install dependencies from the repository root:
+The audit scans the raw file with DuckDB and uses the price grid to select the project tickers. It normalizes the source symbols and checks known aliases, such as `FB` for `META`. It groups tagged rows by ticker and publication month for 2020–2023. It counts a full-text record when the body is nonblank and isn’t a placeholder such as `nan`, `null`, `none`, or `0`. These are source counts before story deduplication and company-match review.
 
-```powershell
-pip install -r requirements.txt
-```
+The script writes:
 
-## Main Notebook
+- `data/qualitative_dataset/nasdaq_news_coverage_monthly_2020_2023.csv` with `ticker`, `coverage_month`, `source_records`, `full_text_records`, `source_symbols_counted`, `has_source_records`, and `has_full_text_records`.
+- `data/nasdaq_news_coverage_matrix_2020_2023.csv` with one row per ticker and one column per month. `none` means zero tagged records, `tag_only` means tagged records with no usable body, and `full_text` means at least one source record with a body.
 
-Use `qual_prep.ipynb` as the walkthrough. It explains the full raw-to-processed flow and previews each generated CSV.
+## 2. Build the FNSPID article and link tables
 
-Set `RUN_PIPELINE = True` in the notebook if you want to regenerate all outputs.
+~~~powershell
+& $py processing/qualitative_prep/prepare_nasdaq_article_links.py
+~~~
 
-## Pipeline Scripts
+The builder reads the raw stories, price universe, and calendar. It hashes the trimmed, lowercased URL into a short `article_id`. With no URL, it hashes the date, headline, and body together. It sorts copies by article ID and source date, keeps one record per ID, and gathers the source tags from all copies.
 
-Run from the repository root in this order:
+For each candidate company link, the script checks the headline first, then the body. It accepts an explicit ticker pattern such as `(AAPL)` or `NASDAQ: AAPL`, or a configured company name. A source tag without a matching text mention goes to the review queue. Eligibility comes from the timestamp and actual market close. After-close news moves to the next session. The original FNSPID rules also defer timestamps parsed as midnight UTC to a later session.
 
-```powershell
-python processing/qualitative_prep/audit_ticker_mappings.py
-python processing/qualitative_prep/audit_nasdaq_coverage.py
-python processing/qualitative_prep/prepare_nasdaq_article_links.py
-python processing/qualitative_prep/build_company_day_news_windows.py
-```
+The builder writes the following under `data/qualitative_dataset/`:
 
-### 1. `audit_ticker_mappings.py`
+- `nasdaq_unique_articles_2020_2023.csv` stores one row per story. Columns are `article_id`, `Date`, `eligible_trading_date`, `eligibility_rule`, `Article_title`, `Url`, `Publisher`, `Author`, `Article`, the four source summaries, and `original_source_tags`.
+- `nasdaq_article_company_links_2020_2023.csv` stores the relationship and its evidence. Columns are `article_id`, `ticker`, `original_source_tag`, `source_tag_match_type`, `match_status`, `match_reason`, and `review_queue`. Join on `article_id` for the headline, URL, body, and timing.
+- `nasdaq_company_match_review_queue_2020_2023.csv` is the diagnostic export for uncertain links.
 
-Compares tickers from `quant_dataset_30day.csv` against FNSPID Nasdaq `Stock_symbol` values.
+## 3. Build the baseline five-session windows
 
-This handles known symbol differences such as:
+~~~powershell
+& $py processing/qualitative_prep/build_company_day_news_windows.py
+~~~
 
-```text
-BRK-B -> BRK.B / BRK.A
-GOOGL -> GOOGL / GOOG
-META  -> FB
-```
+The builder pairs each accepted company link with the article’s canonical eligibility date from the unique-articles table. It adds the story to that first eligible session and up to four subsequent sessions, deduplicates IDs within each company-day, and joins the lists back to the complete price grid.
 
-### 2. `audit_nasdaq_coverage.py`
+`company_day_news_window_5session.csv` has exactly `ticker`, `prediction_date`, and `article_ids`. A blank list means the window contains no accepted story. Monthly reports stay separate. A full-text model or fusion can look up the listed IDs to check whether any eligible story has a usable body.
 
-Counts source-tagged Nasdaq records and full-text records for each ticker and month from 2020 through 2023.
+## 4. Plan and fetch Benzinga backfill
 
-This tells us whether a ticker-month has usable source coverage before we interpret missing articles as no news.
+~~~powershell
+$script = "processing/qualitative_prep/backfill_benzinga_news.py"
+$calendar = "data/raw/trading_calendar.csv"
+$matrix = "data/nasdaq_news_coverage_matrix_2020_2023.csv"
+$monthly = "data/qualitative_dataset/nasdaq_news_coverage_monthly_2020_2023.csv"
+$plan = "data_local/benzinga_plan"
+$run = "data_local/benzinga_run"
 
-### 3. `prepare_nasdaq_article_links.py`
+& $py $script plan --matrix $matrix --output $plan
+$backfill = @("backfill", "--matrix", $matrix, "--monthly", $monthly,
+    "--intervals", "$plan/gap_intervals.csv", "--calendar", $calendar, "--output", $run)
+& $py $script @backfill --ticker-filter tickers --max-requests 500
+~~~
 
-Creates the article and article-company link tables.
+`plan` lists all gap months in `gap_months.csv` and groups consecutive months for each ticker in `gap_intervals.csv`. The planner recognizes `none`, `tag_only`, and `no_text` as gaps.
 
-It:
+`backfill` makes paginated GET requests to the [Benzinga News API](https://docs.benzinga.com/api-reference/news-api/get-news-items) with the requested ticker or search term, date bounds, and `displayOutput=full`. It requests 25 results per page and saves the responses under the run’s `pages/` directory. Rerun with the same inputs and output directory to resume. Check `interval_results.csv` for request completion.
 
-- deduplicates unique stories,
-- assigns stable `article_id` values,
-- preserves original source tags,
-- verifies whether the headline/body actually mentions the ticker or company,
-- sends uncertain matches to a review queue,
-- assigns the first eligible trading session using the trading calendar's actual close.
+The importer converts HTML bodies to plain text. It requires a matching provider stock tag, a headline, a URL, and usable body text. Company-name searches and links recovered from another ticker’s cached pages also require company or ticker evidence in the text. It checks normalized URLs and existing article/ticker pairs to avoid adding the same record twice. Eligibility uses the later of publication and last update when an update timestamp is available, so an edited body does not enter an earlier forecast.
 
-### 4. `build_company_day_news_windows.py`
+Each run adds stories and accepted links to a local copy of the baseline and rebuilds the windows from those combined tables. It writes the combined monthly report and matrix alongside the three rebuilt CSVs. `filled_gap_months.csv` records which publication months gained full text, and `summary.json` reports the gain in company-days. A filled month can still contain forecast dates without usable text.
 
-Builds one row per ticker and prediction date.
+### Follow-up passes and cached replay
 
-For prediction date `t`, the news window is `t` plus the four preceding trading sessions. A story is included only when its link to the ticker is accepted and its first eligible trading session falls inside that window.
+For another pass, point the planner at the preceding run’s combined matrix and use that run’s matching monthly report and tables as the next baseline. Use `--dataset` with the preceding run directory if you have not applied it. Give each pass a different output directory.
 
-## Model-Facing Outputs
+The current dataset was built in this order:
 
-These three CSVs are intended to be committed with Git LFS:
+1. Query all initial intervals with `--ticker-filter tickers`.
+2. Plan from the first pass’s combined matrix. Query the remaining intervals with `--ticker-filter primaryTickers`. Use `--cached-pages <first-run>/pages --cross-tag NVDA --cross-tag LIN --cross-tag RTX` to also check stock tags in the first pass’s responses.
+3. Plan again. Limit the remaining interval CSV to NVDA, LIN, and RTX and use `--ticker-filter topics`. That searches for Nvidia, Linde, and Raytheon.
 
-```text
-data/qualitative_dataset/nasdaq_unique_articles_2020_2023.csv
-data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv
-data/qualitative_dataset/company_day_news_window_5session.csv
-```
+For a reproducible replay, use the same code revision, baseline, intervals, and saved pages for each pass. Pass `--page-cache <saved-run>/pages --max-requests 0` to read the original responses without making API calls. A fresh API pull may return different coverage or updated text.
 
-Intermediate audit outputs are generated in `data/qualitative_dataset/` too, but are ignored by Git.
+## 5. Verify and apply the final run
 
-## Coverage Semantics
+Use the output folder for the final pass as `$run`.
 
-The company-day table keeps rows for all quantitative prediction dates.
+~~~powershell
+& $py -m price_only_v2.audit_news_coverage --news "$run/company_day_news_window_5session.csv" --links "$run/nasdaq_article_company_links_2020_2023.csv" --articles "$run/nasdaq_unique_articles_2020_2023.csv" --calendar $calendar --output "$run/verification/news_coverage_audit.json"
+~~~
 
-For rows whose ticker-month has full-text Nasdaq coverage, `source_coverage_available = True`. A row with no accepted articles in the five-session window has `news_count = 0` and `no_eligible_news = True`.
+The audit checks that the windows match the full price grid, every listed ID has an accepted ticker link and a story record, and every story falls inside the five-session window. It reports usable text by prediction date. It does not read return targets.
 
-Rows outside covered ticker-months, including 2024-2026 rows, have `source_coverage_available = False`. These rows are kept in the join table but should be excluded from the main multimodal comparison.
+After the audit passes, repeat the final backfill invocation with the same inputs, `--page-cache "$run/pages" --max-requests 0 --apply --apply-to data/qualitative_dataset`. If you used a separate page cache, reuse that path instead of the run's pages directory. The apply step backs up the destination tables and replaces them with the verified result. Close the CSVs in Excel before applying.
 
-**Coverage work still needed:** only 29 tickers are flagged as having any
-full-text coverage in 2021; 38 are flagged at some point during 2020-2023.
-The current table also has 1,256 company-days with article IDs while the
-coverage flag is false. Resolve the source and flag definitions before
-training the news-only or fusion models. A ticker-date row by itself does not
-prove that usable article text exists.
+`data_local/` is ignored by Git. It holds raw API response caches, intermediate rebuilds, run reports, and backups. The prepared tables for normal use are in [data/qualitative_dataset](../../data/qualitative_dataset).

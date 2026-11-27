@@ -38,4 +38,4 @@ Outputs: `trades.csv`, `daily.csv` (cash/holdings/equity), `holdings.csv`, `skip
 - Every simulation window ends marked to market at its last close; no liquidation cost is charged.
 - Rebalance cadence is fixed at 5 sessions inside tuning; change it in config.yaml if you want to test other schedules.
 
-For the integrated 2021 forecast replay, follow [the BullsEye learning guide](../LEARNING_GUIDE.md#4-connect-the-forecast-to-the-simulator). The archived CSV fixtures and output files from the source branch can be found on quant_model.
+For the integrated 2021 forecast replay, follow [the fusion replay instructions](../fusion/README.md#simulator-handoff-for-bryce). The archived CSV fixtures and output files from the source branch can be found on quant_model.

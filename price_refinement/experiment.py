@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 import xgboost as xgb
 
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 from price_only_v2.build_dataset import sha256
 from price_only_v2.features import split_mask, windows
 from price_refinement.features import make_features

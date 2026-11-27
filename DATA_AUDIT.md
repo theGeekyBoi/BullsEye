@@ -10,7 +10,7 @@
 
 ## What we checked
 
-We inspected FNSPID's stock price archive and sampled both news files. For 82 possible companies with complete price history, we counted price rows and streamed the matching Nasdaq news records by company. We also counted company-linked records in the older `All_external.csv` portion. The [50-company list](COMPANIES.csv) was chosen for coverage across eight business areas, using data availability rather than prediction outcomes. Counts below are **raw records before duplicate removal and relevance filtering**.
+We inspected FNSPID's stock price archive and sampled both news files. For 82 possible companies with complete price history, we counted price rows and streamed the matching Nasdaq news records by company. We also counted company-linked records in the older `All_external.csv` portion. The [50-company list](https://github.com/theGeekyBoi/BullsEye/blob/main/COMPANIES.csv) was chosen for coverage across eight business areas, using data availability rather than prediction outcomes. Counts below are **raw records before duplicate removal and relevance filtering**.
 
 | Check | Finding |
 | --- | --- |

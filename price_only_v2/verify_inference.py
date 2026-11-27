@@ -14,9 +14,9 @@ from price_only_v2.predict import MODEL_NAMES, predict
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
-    parser.add_argument("--results-dir", type=Path, default=Path("results/price_only_v2"))
-    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_v2"))
+    parser.add_argument("--data", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
+    parser.add_argument("--results-dir", type=Path, default=Path("results/price_only_current"))
+    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_current"))
     args = parser.parse_args()
     frame = read_development(args.data)
     one = frame.loc[(frame.prediction_date == "2021-06-01") & (frame.ticker == "AMD")].copy()

@@ -13,7 +13,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 from price_only_v2.build_dataset import sha256
 from price_only_v2.features import read_development, sequence_matrix, split_mask, windows
 
@@ -90,10 +90,10 @@ def fit(sequences: np.ndarray, targets: np.ndarray, train: np.ndarray,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
-    parser.add_argument("--output", type=Path, default=Path("results/price_only_v2/lstm"))
-    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_v2/lstm"))
-    parser.add_argument("--companies", type=Path, default=Path("COMPANIES.csv"))
+    parser.add_argument("--data", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
+    parser.add_argument("--output", type=Path, default=Path("results/price_only_current/lstm"))
+    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_current/lstm"))
+    parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
     parser.add_argument("--max-tuning-epochs", type=int, default=10)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)

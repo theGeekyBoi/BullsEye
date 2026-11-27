@@ -12,7 +12,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 from price_only_v2.build_dataset import sha256
 from price_refinement.experiment import DATA, calibrate, fit_model, pack_predictions, predict_model, read_research
 from price_refinement.study_data import ARCHIVE, EARLY, FROZEN, MEMBERS, MEMBERS_REV, membership, prepare_prices

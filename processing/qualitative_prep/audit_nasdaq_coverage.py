@@ -14,13 +14,55 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from audit_ticker_mappings import (
-    NASDAQ_NEWS_PATH,
-    OUTPUT_DIR,
-    candidate_symbols,
-    load_model_tickers,
-    sql_string,
-)
+REPO_ROOT = Path(__file__).resolve().parents[2]
+QUANT_DATASET_PATH = REPO_ROOT / "data/quantitative_dataset/quant_dataset_30day.csv"
+NASDAQ_NEWS_PATH = REPO_ROOT / "data/raw/nasdaq_exteral_data.csv"
+OUTPUT_DIR = REPO_ROOT / "data/qualitative_dataset"
+
+
+KNOWN_ALTERNATES = {
+    "BRK-B": ["BRK.B", "BRKB", "BRK/A", "BRK.A"],
+    "GOOG": ["GOOGL"],
+    "GOOGL": ["GOOG"],
+    "META": ["FB"],
+    "FB": ["META"],
+    "RTX": ["RTN", "UTX"],
+}
+
+
+def sql_string(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def candidate_symbols(ticker: str) -> list[tuple[str, str]]:
+    ticker = ticker.upper().strip()
+    candidates = [(ticker, "exact")]
+
+    if "-" in ticker:
+        candidates.append((ticker.replace("-", "."), "hyphen_to_dot"))
+        candidates.append((ticker.replace("-", ""), "hyphen_removed"))
+        candidates.append((ticker.replace("-", "/"), "hyphen_to_slash"))
+
+    if "." in ticker:
+        candidates.append((ticker.replace(".", "-"), "dot_to_hyphen"))
+        candidates.append((ticker.replace(".", ""), "dot_removed"))
+
+    for alternate in KNOWN_ALTERNATES.get(ticker, []):
+        candidates.append((alternate, "known_alternate"))
+
+    deduped = []
+    seen = set()
+    for symbol, match_type in candidates:
+        if symbol not in seen:
+            deduped.append((symbol, match_type))
+            seen.add(symbol)
+    return deduped
+
+
+def load_model_tickers() -> pd.DataFrame:
+    quantitative_df = pd.read_csv(QUANT_DATASET_PATH, usecols=["ticker"])
+    tickers = sorted(quantitative_df["ticker"].dropna().str.upper().str.strip().unique())
+    return pd.DataFrame({"ticker": tickers})
 
 
 COVERAGE_MONTHS = pd.period_range("2020-01", "2023-12", freq="M").astype(str).tolist()
@@ -115,7 +157,16 @@ def main() -> None:
     output_path = OUTPUT_DIR / "nasdaq_news_coverage_monthly_2020_2023.csv"
     coverage.to_csv(output_path, index=False)
 
+    matrix = coverage.assign(state="none")
+    matrix.loc[matrix.has_source_records, "state"] = "tag_only"
+    matrix.loc[matrix.has_full_text_records, "state"] = "full_text"
+    matrix_path = REPO_ROOT / "data/nasdaq_news_coverage_matrix_2020_2023.csv"
+    matrix.pivot(index="ticker", columns="coverage_month", values="state").reindex(
+        columns=COVERAGE_MONTHS
+    ).to_csv(matrix_path)
+
     print(f"Wrote Nasdaq coverage audit: {output_path}")
+    print(f"Wrote Nasdaq coverage matrix: {matrix_path}")
     print("\nTicker-months without source records:")
     print(
         coverage.loc[

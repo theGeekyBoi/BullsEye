@@ -94,9 +94,9 @@ def build(snapshot: Path, companies: Path, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", type=Path, default=Path("data_local/yahoo_adjusted_2016_2024.csv"))
-    parser.add_argument("--companies", type=Path, default=Path("COMPANIES.csv"))
-    parser.add_argument("--output", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
+    parser.add_argument("--snapshot", type=Path, default=Path("data_local/yahoo_adjusted_current_2016_2024.csv"))
+    parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
+    parser.add_argument("--output", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
     args = parser.parse_args()
     build(args.snapshot, args.companies, args.output)
 

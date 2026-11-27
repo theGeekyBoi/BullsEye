@@ -10,28 +10,34 @@ Output:
 
 from __future__ import annotations
 
+import argparse
+from pathlib import Path
+
 import pandas as pd
 
-from audit_ticker_mappings import OUTPUT_DIR, QUANT_DATASET_PATH, REPO_ROOT
+from audit_nasdaq_coverage import OUTPUT_DIR, QUANT_DATASET_PATH, REPO_ROOT
 
 
 TRADING_CALENDAR_PATH = REPO_ROOT / "data/raw/trading_calendar.csv"
 ARTICLE_LINKS_PATH = OUTPUT_DIR / "nasdaq_article_company_links_2020_2023.csv"
-COVERAGE_PATH = OUTPUT_DIR / "nasdaq_news_coverage_monthly_2020_2023.csv"
+ARTICLES_PATH = OUTPUT_DIR / "nasdaq_unique_articles_2020_2023.csv"
+WINDOW_COLUMNS = ["ticker", "prediction_date", "article_ids"]
 OUTPUT_PATH = OUTPUT_DIR / "company_day_news_window_5session.csv"
 WINDOW_SESSIONS = 5
 
 
-def load_trading_dates() -> list[str]:
-    calendar = pd.read_csv(TRADING_CALENDAR_PATH, usecols=["date"], dtype=str)
+def load_trading_dates(path=TRADING_CALENDAR_PATH) -> list[str]:
+    calendar = pd.read_csv(path, usecols=["date"], dtype=str)
     calendar["date"] = pd.to_datetime(calendar["date"], errors="coerce")
     calendar = calendar.dropna(subset=["date"])
-    return calendar["date"].dt.date.astype(str).tolist()
+    if calendar.date.duplicated().any():
+        raise ValueError("Trading calendar has duplicate sessions")
+    return calendar["date"].sort_values().dt.strftime("%Y-%m-%d").tolist()
 
 
-def load_ticker_dates() -> pd.DataFrame:
+def load_ticker_dates(path=QUANT_DATASET_PATH) -> pd.DataFrame:
     ticker_dates = pd.read_csv(
-        QUANT_DATASET_PATH,
+        path,
         usecols=["ticker", "prediction_date"],
         dtype=str,
     )
@@ -39,7 +45,6 @@ def load_ticker_dates() -> pd.DataFrame:
     ticker_dates["prediction_date"] = pd.to_datetime(
         ticker_dates["prediction_date"], errors="coerce"
     ).dt.date.astype(str)
-    ticker_dates["coverage_month"] = ticker_dates["prediction_date"].str.slice(0, 7)
     return ticker_dates.drop_duplicates()
 
 
@@ -65,88 +70,48 @@ def expand_links_to_prediction_dates(links: pd.DataFrame, trading_dates: list[st
                 }
             )
 
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["ticker", "prediction_date", "article_id"])
 
 
-def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+def build_windows(ticker_dates, links_path, articles_path, trading_dates):
+    links = pd.read_csv(links_path, usecols=["article_id", "ticker", "match_status"], dtype=str)
+    articles = pd.read_csv(
+        articles_path, usecols=["article_id", "eligible_trading_date"], dtype=str
+    )
+    accepted = links.loc[links.match_status.eq("accepted"), ["ticker", "article_id"]].drop_duplicates()
+    accepted = accepted.merge(articles, on="article_id", how="left", validate="many_to_one", indicator=True)
+    if not accepted._merge.eq("both").all():
+        raise ValueError("An accepted company link has no article record")
+    expanded = expand_links_to_prediction_dates(accepted, trading_dates)
+    grouped = (
+        expanded.drop_duplicates(["ticker", "prediction_date", "article_id"])
+        .sort_values("article_id")
+        .groupby(["ticker", "prediction_date"])["article_id"]
+        .agg(",".join)
+        .rename("article_ids")
+        .reset_index()
+    )
+    grid = ticker_dates[["ticker", "prediction_date"]].merge(
+        grouped, on=["ticker", "prediction_date"], how="left", validate="one_to_one"
+    )
+    grid["article_ids"] = grid.article_ids.fillna("")
+    return grid[WINDOW_COLUMNS]
 
-    trading_dates = load_trading_dates()
-    ticker_dates = load_ticker_dates()
-    links = pd.read_csv(
-        ARTICLE_LINKS_PATH,
-        usecols=["article_id", "ticker", "match_status", "eligible_trading_date"],
-        dtype=str,
-    )
-    accepted_links = links[
-        (links["match_status"] == "accepted")
-        & links["eligible_trading_date"].notna()
-        & (links["eligible_trading_date"] != "")
-    ].copy()
 
-    expanded = expand_links_to_prediction_dates(accepted_links, trading_dates)
-    if expanded.empty:
-        grouped = pd.DataFrame(columns=["ticker", "prediction_date", "article_ids"])
-    else:
-        grouped = (
-            expanded.drop_duplicates(["ticker", "prediction_date", "article_id"])
-            .groupby(["ticker", "prediction_date"])["article_id"]
-            .apply(lambda values: ",".join(sorted(values)))
-            .reset_index(name="article_ids")
-        )
-
-    company_day_news = ticker_dates.merge(
-        grouped,
-        on=["ticker", "prediction_date"],
-        how="left",
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--calendar", type=Path, default=TRADING_CALENDAR_PATH)
+    parser.add_argument("--price-grid", type=Path, default=QUANT_DATASET_PATH)
+    parser.add_argument("--links", type=Path, default=ARTICLE_LINKS_PATH)
+    parser.add_argument("--articles", type=Path, default=ARTICLES_PATH)
+    parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
+    args = parser.parse_args()
+    windows = build_windows(
+        load_ticker_dates(args.price_grid), args.links, args.articles, load_trading_dates(args.calendar)
     )
-    monthly_coverage = pd.read_csv(
-        COVERAGE_PATH,
-        usecols=["ticker", "coverage_month", "source_records", "full_text_records"],
-        dtype={"ticker": str, "coverage_month": str},
-    ).rename(
-        columns={
-            "source_records": "source_records_in_month",
-            "full_text_records": "full_text_records_in_month",
-        }
-    )
-    company_day_news = company_day_news.merge(
-        monthly_coverage,
-        on=["ticker", "coverage_month"],
-        how="left",
-    )
-    company_day_news["article_ids"] = company_day_news["article_ids"].fillna("")
-    company_day_news["article_count"] = company_day_news["article_ids"].apply(
-        lambda value: 0 if value == "" else len(value.split(","))
-    )
-    company_day_news["news_count"] = company_day_news["article_count"]
-    company_day_news[["source_records_in_month", "full_text_records_in_month"]] = company_day_news[
-        ["source_records_in_month", "full_text_records_in_month"]
-    ].fillna(0).astype(int)
-    company_day_news["source_records_available"] = company_day_news["source_records_in_month"] > 0
-    company_day_news["full_text_coverage_available"] = (
-        company_day_news["full_text_records_in_month"] > 0
-    )
-    company_day_news["source_coverage_available"] = company_day_news[
-        "full_text_coverage_available"
-    ]
-    company_day_news["no_eligible_news"] = (
-        company_day_news["source_coverage_available"] & (company_day_news["news_count"] == 0)
-    )
-    company_day_news["include_in_multimodal_comparison"] = company_day_news[
-        "source_coverage_available"
-    ]
-    company_day_news["no_accepted_news"] = company_day_news["no_eligible_news"]
-    company_day_news["news_window_sessions"] = WINDOW_SESSIONS
-
-    company_day_news.to_csv(OUTPUT_PATH, index=False)
-
-    print(f"Wrote company-day news windows: {OUTPUT_PATH}")
-    print(f"Rows: {len(company_day_news):,}")
-    print("Rows with usable full-text coverage:", int(company_day_news["source_coverage_available"].sum()))
-    print("Rows excluded from multimodal comparison:", int((~company_day_news["include_in_multimodal_comparison"]).sum()))
-    print("Rows with at least one accepted article:", int((company_day_news["news_count"] > 0).sum()))
-    print("Maximum articles in one ticker-date window:", int(company_day_news["news_count"].max()))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    windows.to_csv(args.output, index=False)
+    print(f"Wrote {len(windows):,} company-days to {args.output}")
 
 
 if __name__ == "__main__":

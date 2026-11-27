@@ -1,68 +1,33 @@
 # BullsEye
 
-BullsEye is an advanced machine learning course project that compares price history, financial news, and combinations of both for short-term stock prediction. At the close of a trading day, the planned system will rank 50 companies by their expected five-trading-day performance relative to an S&P 500 tracking benchmark.
+BullsEye is a course project that ranks 50 stocks by expected five-trading-session return relative to SPY. Forecasts use information available at the prediction close. The target measures the stock's return minus SPY's from the next session's open to the fifth session's close.
 
-## Learning lab
+## Setup
 
-BullsEye predicts how a stock will perform relative to SPY over the next five trading sessions. This checkout brings the preparation code, price models, forecast comparison, and portfolio simulator together.
+Install Git LFS and Python, then run from the repository root in PowerShell:
 
-- [Learning guide](LEARNING_GUIDE.md) walks through the system in order and includes commands.
-- [Data map](data/README.md) explains the tables and how to join them.
-- [Experiment contract](EXPERIMENT_CONTRACT.md) defines timing, targets, and the prediction format.
+~~~powershell
+git lfs install
+git lfs pull
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-price-only-v2.txt -r simulator/requirements.txt
+~~~
 
-## Project references
+## Project workflow
 
-- [Team setup and integration checks](INTEGRATION_GUIDE.md)
-- [Original one-page rule sheet (archived)](PROJECT_RULES.pdf) and [current text rules](PROJECT_RULES.md)
-- [Initial FNSPID data audit](DATA_AUDIT.md)
-- [Current 50-company list and date counts](data/quantitative_dataset/dataset_summary.csv)
-- [Shared price, news, and prediction contract](EXPERIMENT_CONTRACT.md)
-- [Current news-coverage follow-up for the team](To%20Do/02_CURRENT_NEWS_COVERAGE.md)
-- [Detailed news-data and qualitative-model workplan](To%20Do/03_QUALITATIVE_GAP_AND_MODEL_PLAN.md)
-- [Earlier proposed 50-company list (archived)](COMPANIES.csv)
-
-The current company group is the one used in the qualitative preparation branch. The initial FNSPID audit examined a different group and remains background material. News timing and relevance checks must be completed before combined-model training.
-
-## Current development work
-
-- [Quantitative data preparation scripts](processing/quantitative_prep/README.md) and [30-session dataset](data/quantitative_dataset/dataset_summary.csv)
-- [Qualitative data preparation scripts and outputs](processing/qualitative_prep/README.md)
-- [Prepared news tables](data/qualitative_dataset) (Git LFS)
-- [Price-only training instructions](price_only/README.md)
-- [First 2021 validation results and predictions](results/price_only/dev_2020_2021_seed42/README.md)
-- [Current 50-company price rebuild and 2021 results](results/price_only_current/README.md)
-- [Price refinement results, shared predictions, and simulator prices](results/price_refinement/README.md)
-- [Follow-up price experiments and full results log](results/price_study/README.md)
-- [Price and news fusion and development comparison](fusion/README.md)
-- [Earlier 50-company price rebuild (archived)](price_only_v2/README.md)
-- [Earlier rebuild audit and 2021 validation report (archived)](results/price_only_v2/README.md)
-
-The current quantitative prototype was built from Yahoo Finance prices. Its
-50 tickers match the qualitative branch's quantitative grid. News coverage is
-currently prepared for 2020–2023, so 2024–2026 price dates are outside the
-main combined-model comparison. The first price-only run uses 2020 for
-training and 2021 for validation; it makes no final-test performance claim.
-
-The `price_only_v2/` code has now also rebuilt and trained the current 50,
-adding 2017–2019 history for companies with price data and SPY inputs. Its
-current-universe 2021 predictions and audit are under `results/price_only_current/`.
-The separate `results/price_only_v2/` predictions remain an archived
-experiment for the earlier 50 and must not be mixed with current news results.
-
-## Planned build order
-
-1. Clean the selected price and news records and construct one example per company and date.
-2. Build simple comparison methods, then train price-only and news-only models.
-3. Train and compare three methods for combining their predictions.
-4. Fix model choices using the validation period and run the untouched final test.
-5. Build a Streamlit dashboard that replays historical predictions and shows the evaluation results.
+- [Data and schemas](data/README.md) · The prepared inputs join on ticker and prediction date. The [experiment contract](EXPERIMENT_CONTRACT.md) defines the target, eligibility rules, and chronological split.
+- [Qualitative preparation](processing/qualitative_prep/README.md) · Build the article, company-link, and five-session news window tables. The [Benzinga commands](processing/qualitative_prep/README.md#4-plan-and-fetch-benzinga-backfill) plan gaps and extend full-text coverage.
+- [Price models](price_only_v2/README.md) · Rebuild the current price inputs with SPY history, fit tabular and LSTM models, and validate on 2021. See the [current results](results/price_only_current/README.md) and [price refinement forecasts](results/price_refinement/README.md).
+- [Fusion](fusion/README.md) · Compare saved price, news, and combined forecasts. The demo uses synthetic news forecasts. A real comparison requires a news model's forecast file.
+- [Simulator](simulator/README.md) · Replay saved forecasts with daily prices, next-open execution, and trading costs.
 
 ## Data
 
-The original proposal centered on [FNSPID](https://huggingface.co/datasets/Zihan1004/FNSPID), including its `Stock_price/full_history.zip`, `Stock_news/nasdaq_exteral_data.csv`, and `Stock_news/All_external.csv` files. The current quantitative prototype instead uses Yahoo Finance prices, as documented in the preparation scripts. [Financial PhraseBank](https://huggingface.co/datasets/takala/financial_phrasebank) can be used for a separately evaluated sentiment component. [ProsusAI FinBERT](https://huggingface.co/ProsusAI/finbert) already has a sentiment-classification head; [FinBERT pretrain](https://huggingface.co/yiyanghkust/finbert-pretrain) is a language-model checkpoint that would need task-specific training before producing sentiment labels.
+The price dataset lives in [data/quantitative_dataset](data/quantitative_dataset). The five [qualitative CSVs](data/qualitative_dataset) are tracked with Git LFS:
 
-Raw downloads, trained weights, and private configuration files stay outside
-this repository. The qualitative branch placed prepared FNSPID article tables
-in Git LFS; see the [FNSPID dataset card](https://huggingface.co/datasets/Zihan1004/FNSPID)
-for its attribution and noncommercial terms. Check source-level reuse rights
-before sharing any additional article text or publishing the final dashboard.
+- [Unique articles](data/qualitative_dataset/nasdaq_unique_articles_2020_2023.csv) contain headlines, bodies, publication dates, and eligibility dates.
+- [Article-company links](data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv) record ticker matches and their evidence. Join on article_id to get story details.
+- [Five-session news windows](data/qualitative_dataset/company_day_news_window_5session.csv) contain ticker, prediction_date, and article_ids.
+- The [combined coverage matrix](data/qualitative_dataset/benzinga_combined_coverage_matrix_2020_2023.csv) and [monthly coverage report](data/qualitative_dataset/benzinga_combined_coverage_monthly_2020_2023.csv) track source gaps separately from model inputs.
+
+Raw downloads, API keys, local output caches, and trained weights are kept outside version control. The prepared source data includes [FNSPID](https://huggingface.co/datasets/Zihan1004/FNSPID) and Benzinga records.

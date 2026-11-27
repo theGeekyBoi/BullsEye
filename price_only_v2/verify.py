@@ -9,16 +9,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 from price_only_v2.build_dataset import sha256
 from price_only_v2.features import read_development, split_mask
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
-    parser.add_argument("--companies", type=Path, default=Path("COMPANIES.csv"))
-    parser.add_argument("--results-dir", type=Path, default=Path("results/price_only_v2"))
+    parser.add_argument("--data", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
+    parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
+    parser.add_argument("--results-dir", type=Path, default=Path("results/price_only_current"))
     args = parser.parse_args()
     root = args.results_dir
     source = args.data

@@ -43,14 +43,11 @@ unique-articles table. For only the grid checks, the price CSV and
 .\.venv\Scripts\python.exe -m unittest discover -s price_only_v2/tests -v
 ```
 
-The news audit must find exactly the same 50 tickers and company-date keys
-in the price and news grids. Its current report is
-[`results/price_only_current/news_coverage_audit.json`](results/price_only_current/news_coverage_audit.json):
-29 tickers have any flagged full-text coverage in 2021 and 38 do at some
-point in 2020–2023. The article-link check found accepted links for 48
-tickers over those years; PLTR and RTX have none. All company-day article IDs
-refer to accepted links. These are **coverage gaps**, not a company-list
-mismatch.
+The audit verifies the same company-date keys in the price and news grids,
+valid article IDs, and accepted ticker links. Supply the trading calendar
+with --calendar to verify every five-session window. Coverage in the report
+means at least one eligible article with a usable body. Monthly source
+counts stay in the coverage reports.
 
 The deeper price-source audit and saved-model reproduction commands in
 [`results/price_only_current/README.md`](results/price_only_current/README.md)

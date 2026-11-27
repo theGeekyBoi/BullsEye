@@ -5,9 +5,9 @@ modeling tickers, assigns stable article IDs, and flags uncertain company links
 for review when the headline/body do not mention the ticker or company name.
 
 Outputs:
-    data/processed/qualitative/nasdaq_unique_articles_2020_2023.csv
-    data/processed/qualitative/nasdaq_article_company_links_2020_2023.csv
-    data/processed/qualitative/nasdaq_company_match_review_queue_2020_2023.csv
+    data/qualitative_dataset/nasdaq_unique_articles_2020_2023.csv
+    data/qualitative_dataset/nasdaq_article_company_links_2020_2023.csv
+    data/qualitative_dataset/nasdaq_company_match_review_queue_2020_2023.csv
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from bisect import bisect_left, bisect_right
 import duckdb
 import pandas as pd
 
-from audit_ticker_mappings import (
+from audit_nasdaq_coverage import (
     NASDAQ_NEWS_PATH,
     OUTPUT_DIR,
     REPO_ROOT,
@@ -271,11 +271,6 @@ def main() -> None:
         "match_status",
         "match_reason",
         "review_queue",
-        "Date",
-        "eligible_trading_date",
-        "eligibility_rule",
-        "Article_title",
-        "Url",
     ]
     links = links[link_columns].drop_duplicates(
         subset=["article_id", "ticker", "original_source_tag"]
@@ -314,7 +309,8 @@ def main() -> None:
     ]
 
     review_queue = links[links["review_queue"]].merge(
-        unique_articles[["article_id", "Article", "original_source_tags"]],
+        unique_articles[["article_id", "Date", "eligible_trading_date", "eligibility_rule",
+                         "Article_title", "Url", "Article", "original_source_tags"]],
         on="article_id",
         how="left",
     )

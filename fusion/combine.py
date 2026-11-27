@@ -6,7 +6,6 @@ import pandas as pd
 KEYS = ["ticker", "prediction_date"]
 RETURN = "predicted_excess_return"
 PREDICTION_COLUMNS = [*KEYS, "model_name", RETURN]
-ELIGIBLE = "include_in_multimodal_comparison"
 FUSION_MODEL = "fusion_equal_weight"
 
 
@@ -31,6 +30,44 @@ def read_predictions(path, model, universe):
     if frame.empty or not np.isfinite(frame[RETURN]).all():
         raise ValueError(f"{path}: {model!r} must have finite development predictions")
     return frame[PREDICTION_COLUMNS]
+
+
+def read_article_catalog(path):
+    """Read timing metadata and reduce article text to an as-of usability indicator."""
+    columns = ["article_id", "Date", "eligible_trading_date", "Article"]
+    chunks = []
+    for chunk in pd.read_csv(path, usecols=columns, dtype=str, keep_default_na=False, chunksize=2048):
+        body = chunk.pop("Article").str.strip().str.casefold()
+        chunk["has_body"] = ~body.isin(("", "nan", "none", "null", "0"))
+        chunks.append(chunk)
+    catalog = pd.concat(chunks, ignore_index=True) if chunks else pd.DataFrame(
+        columns=["article_id", "Date", "eligible_trading_date", "has_body"]
+    )
+    if catalog.article_id.eq("").any() or catalog.article_id.duplicated().any():
+        raise ValueError(f"{path}: blank or duplicate article ID")
+    return catalog
+
+
+def resolve_windows(windows, catalog):
+    refs = windows.loc[windows.article_ids.ne(""), KEYS + ["article_ids"]].copy()
+    refs["article_id"] = refs.pop("article_ids").str.split(",")
+    refs = refs.explode("article_id", ignore_index=True)
+    if refs.duplicated(KEYS + ["article_id"]).any():
+        raise ValueError("Duplicate article ID in a company-day window")
+    refs = refs.merge(catalog, on="article_id", how="left", validate="many_to_one", indicator=True)
+    if not refs._merge.eq("both").all():
+        raise ValueError("A company-day window refers to an unknown article ID")
+    if (refs.eligible_trading_date.eq("") | refs.eligible_trading_date.gt(refs.prediction_date)).any():
+        raise ValueError("A company-day window refers to an article before its eligibility date")
+    return refs.drop(columns="_merge")
+
+
+def read_window_coverage(path, articles, universe):
+    windows = pd.read_csv(path, usecols=KEYS + ["article_ids"], dtype=str, keep_default_na=False)
+    windows = development_rows(windows, universe, str(path))
+    usable = resolve_windows(windows, read_article_catalog(articles))
+    keys = pd.MultiIndex.from_frame(usable.loc[usable.has_body, KEYS])
+    return windows[KEYS].assign(news_eligible=pd.MultiIndex.from_frame(windows[KEYS]).isin(keys))
 
 
 def read_coverage(path, flag, universe):

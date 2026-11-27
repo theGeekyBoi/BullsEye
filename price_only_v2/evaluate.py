@@ -13,7 +13,7 @@ from scipy.stats import spearmanr
 from price_only_v2.features import read_development, split_mask
 
 
-ROOT = Path("results/price_only_v2")
+ROOT = Path("results/price_only_current")
 
 
 def bootstrap_interval(values: np.ndarray, seed: int = 42) -> list[float]:
@@ -57,7 +57,7 @@ def weekly_portfolio(group: pd.DataFrame, cost_bps_per_side: int) -> dict:
 def main() -> None:
     global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
+    parser.add_argument("--data", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
     parser.add_argument("--results-dir", type=Path, default=ROOT)
     args = parser.parse_args()
     ROOT = args.results_dir

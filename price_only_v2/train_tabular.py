@@ -15,7 +15,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from price_only.evaluation import evaluate_predictions
+from evaluation import evaluate_predictions
 from price_only_v2.build_dataset import sha256
 from price_only_v2.features import feature_matrix, read_development, split_mask, windows
 
@@ -148,10 +148,10 @@ def tune(frame: pd.DataFrame, company: np.ndarray, market: np.ndarray,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=Path("data_local/price_v2_original_50_2017_2023.csv"))
-    parser.add_argument("--output", type=Path, default=Path("results/price_only_v2/tabular"))
-    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_v2/tabular"))
-    parser.add_argument("--companies", type=Path, default=Path("COMPANIES.csv"))
+    parser.add_argument("--data", type=Path, default=Path("data_local/price_current_50_2017_2023.csv"))
+    parser.add_argument("--output", type=Path, default=Path("results/price_only_current/tabular"))
+    parser.add_argument("--model-dir", type=Path, default=Path("models/price_only_current/tabular"))
+    parser.add_argument("--companies", type=Path, default=Path("CURRENT_COMPANIES.csv"))
     args = parser.parse_args()
     frame = read_development(args.data)
     company, market = windows(frame)
