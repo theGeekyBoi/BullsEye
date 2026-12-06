@@ -1,0 +1,9 @@
+{
+  "zip_integrity": "passed",
+  "packaged_dashboard_without_private_caches": "passed",
+  "periods": [
+    "validation",
+    "test"
+  ],
+  "application_exceptions": 0
+}

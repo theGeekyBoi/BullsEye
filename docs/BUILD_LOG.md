@@ -136,3 +136,8 @@ its measured effect is written to `validation_experiments.csv`.
 - Optional proposal components not implemented: full-text/attention news encoder,
   industry-specific entity learning, FinBERT fine-tuning, live news and live trading.
   The report describes the implemented scope directly.
+- A 27.9 MB portable submission archive includes the report, code, results,
+  model artifacts, frozen price sources, and dashboard assets. It excludes API
+  keys and private caches. Extracted-copy AppTest loaded both validation and
+  test views with zero exceptions and no local daily-price cache. Archive
+  integrity passed. Regenerate it with `python -m bullseye.submission`.

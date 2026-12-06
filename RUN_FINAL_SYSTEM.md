@@ -30,6 +30,8 @@ torchvision installation can prevent Transformers from loading BERT.
 ## 2. Open the submission material
 
 - Final PDF: `output/pdf/BullsEye_Final_Report.pdf` (8 pages).
+- Portable submission: `output/BullsEye_Submission.zip` (generated locally;
+  recreate with `python -m bullseye.submission`).
 - Editable report: `reports/BullsEye_Final_Report.md`.
 - Build decisions and issues: `docs/BUILD_LOG.md`.
 - Concrete review cases: `docs/REVIEW_EXAMPLES.md`.
