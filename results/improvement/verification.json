@@ -1,0 +1,29 @@
+{
+  "frozen_config_and_prediction_hashes": true,
+  "replay_checks": [
+    {
+      "role": "robust_primary",
+      "seen_return_reproduced": true,
+      "later_return_reproduced": true,
+      "nonnegative_cash": true
+    },
+    {
+      "role": "seen_period_champion",
+      "seen_return_reproduced": true,
+      "later_return_reproduced": true,
+      "nonnegative_cash": true
+    }
+  ],
+  "inference_checks": [
+    {
+      "role": "robust_primary",
+      "saved_artifact_reproduces_confirmation_score": true
+    },
+    {
+      "role": "seen_period_champion",
+      "saved_artifact_reproduces_confirmation_score": true
+    }
+  ],
+  "source": "shipped frozen price archive and all-attempt forecast files",
+  "confirmation_was_not_reselected": true
+}

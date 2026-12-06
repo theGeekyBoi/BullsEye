@@ -1,25 +1,32 @@
 """Frozen semantic embeddings retain more information than three sentiment scores."""
 import os
 os.environ.setdefault('HF_HUB_DISABLE_XET','1')
+import json
 import time
 import numpy as np
 import pandas as pd
 from .common import CACHE,OUT,event,write_json,digest
 
+REVISIONS={
+    'sentence-transformers/all-MiniLM-L6-v2':'1110a243fdf4706b3f48f1d95db1a4f5529b4d41',
+    'ProsusAI/finbert':'0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031',
+}
+
 
 def encode():
     import torch
     from transformers import AutoTokenizer,AutoModel,AutoModelForSequenceClassification
-    from huggingface_hub import model_info
     docs=pd.read_parquet(CACHE/'texts.parquet');torch.set_num_threads(4)
     device='cuda' if torch.cuda.is_available() else 'cpu'
-    manifests=[]
+    manifest_path=OUT/'encoder_manifest.json'
+    previous=json.loads(manifest_path.read_text())['encoders'] if manifest_path.exists() else []
+    manifests={x['kind']:x for x in previous};changed=False
     for kind,name in [('semantic','sentence-transformers/all-MiniLM-L6-v2'),('sentiment','ProsusAI/finbert')]:
         target=CACHE/f'{kind}.npy'
         if target.exists():
             if len(np.load(target,mmap_mode='r'))!=len(docs): raise ValueError('Embedding cache row mismatch')
             continue
-        revision=model_info(name).sha;tokenizer=AutoTokenizer.from_pretrained(name,revision=revision)
+        revision=REVISIONS[name];tokenizer=AutoTokenizer.from_pretrained(name,revision=revision)
         factory=AutoModel if kind=='semantic' else AutoModelForSequenceClassification
         model=factory.from_pretrained(name,revision=revision).to(device).eval()
         if device=='cuda': model.half()
@@ -43,9 +50,9 @@ def encode():
         arr.flush();del arr;del model
         (CACHE/f'{kind}.partial.npy').replace(target)
         record={'kind':kind,'model':name,'revision':revision,'max_tokens':192,'text_rows':len(docs),'seconds':time.monotonic()-started,'output_sha256':digest(target)}
-        manifests.append(record);event('encode','Finished '+kind,**record)
+        manifests[kind]=record;changed=True;event('encode','Finished '+kind,**record)
         if device=='cuda': torch.cuda.empty_cache()
-    if manifests: write_json(OUT/'encoder_manifest.json',{'encoders':manifests,'text_sha256':digest(CACHE/'texts.parquet')})
+    if changed: write_json(OUT/'encoder_manifest.json',{'encoders':list(manifests.values()),'text_sha256':digest(CACHE/'texts.parquet')})
 
 
 if __name__=='__main__': encode()

@@ -1,0 +1,10 @@
+{
+  "replay_source_2016_2026.csv": {
+    "sha256": "4f53dd65e6fdcd424dc2bc6170ae57bfd80e5180a5cc29f421983c63baab4b42",
+    "compressed_sha256": "3dedb27ae6d70ec9b7b25507c94c22ecca021ea0df0bdac78075eaf761a32927"
+  },
+  "price_study_early.csv": {
+    "sha256": "3e2ba38a4c4b15f8da1bbccd5851252dd1daed47c94d7b2b8a9388edccf2049d",
+    "compressed_sha256": "b703810cf7d9a811709a71d0c6a660fb9048646b6d5a15a3c82860ab856fd528"
+  }
+}

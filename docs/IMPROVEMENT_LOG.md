@@ -106,3 +106,52 @@ improvements, and news's incremental contribution will be measured directly.
 - Code checks added a missing-close and pre-listing case. Trading eligibility
   uses the known opening quote, and zero holdings in unlisted companies cannot
   produce NaN portfolio values. Complete-bar replay results are unchanged.
+
+## Later confirmation and final findings
+
+- Committed the two frozen finalists at `9048c1c` before examining later
+  outcomes. Saved and hashed all confirmation predictions before scoring them.
+- May–September 2024, 104 replay sessions: historical champion 15.8409% net,
+  robust primary 14.9774% net, monthly equal-weight 16.4674% net, initial
+  equal-dollar buy-and-hold 15.9059% net, SPY 14.5247% gross. Neither finalist
+  beat equal weight. No candidate was reselected or tuned using these results.
+- Under identical allocation rules, news added 5.3501 percentage points to the
+  champion on seen 2022–2023, but only 0.2198 points later. The robust primary's
+  news increments were 0.0345 and 0.8215 points. Positive increments do not
+  establish a stable predictive advantage.
+- All finalist mean-ranking and daily-excess confidence intervals included
+  zero. The study does not establish statistically reliable index beating.
+- Retained 20 shuffled-news corrections per finalist as exploratory controls.
+  The champion exceeded all its shuffled runs on seen dates, but this follows
+  development selection and is not an independent significance test.
+- Published ten scientific figures, an eight-page report, all 558 allocation
+  attempts, every candidate's company-date forecasts and daily replay curves,
+  and a dashboard that separates development from later confirmation.
+
+## Verification and preservation
+
+- Six new improvement tests plus 28 existing price, fusion, final-system, and
+  simulator checks passed: 34 tests total. Streamlit AppTest exercised both
+  finalists, both periods, and company selection without exceptions. Visually
+  inspected the dashboard and rendered report pages.
+- Independently reproduced both finalists' seen and later returns from shipped
+  compressed prices and forecast files. Saved fitted artifacts reproduced the
+  confirmation scores, and frozen configuration/prediction hashes matched.
+- Found Git line-ending normalization could change byte-hashed JSON on another
+  checkout. Preserved exact bytes for new-study manifests using .gitattributes;
+  verified the Git blob matches the frozen SHA-256. No settings/results changed.
+- Added exact public source URLs, corpus hashes, pinned encoder revisions, and
+  a source restore command. Raw multi-gigabyte news corpora remain local.
+- Reproduction now explicitly uses the recorded encoder revisions, rather than
+  resolving a moving model branch. Resuming one encoder retains the other's
+  manifest. These changes do not alter completed embeddings or predictions.
+- Extracted the 65 MB portable package into a separate folder without private
+  caches. Both saved portfolio returns reproduced, and the dashboard passed
+  both period/candidate selections and a company change without exceptions.
+- Original `bullseye/` implementation, `results/final_system/`, original report,
+  and original submission archive remain unchanged. The new ranking-score
+  contract, simulator, dashboard, and report are separate for a safe fallback.
+- The bounded improvement study is complete. Stronger development returns were
+  achieved, but the later evidence does not support claiming the intended
+  reliable superiority over equal weight or SPY. Further tuning would require
+  another genuinely unused confirmation period, not reuse of these outcomes.

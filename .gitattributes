@@ -8,3 +8,8 @@ data/nasdaq_news_coverage_matrix_2020_2023.csv filter=lfs diff=lfs merge=lfs -te
 *.parquet binary
 *.joblib binary
 *.gz binary
+
+# Frozen improvement manifests are hashed as bytes; preserve their exact endings.
+results/improvement/*.json -text whitespace=cr-at-eol
+results/improvement/*.jsonl -text whitespace=cr-at-eol
+results/improvement/*.sha256 -text whitespace=cr-at-eol

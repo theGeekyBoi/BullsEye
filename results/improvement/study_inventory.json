@@ -1,0 +1,9 @@
+{
+  "price_specifications": 25,
+  "news_specifications": 20,
+  "joint_specifications": 2,
+  "late_fusion_specifications": 84,
+  "portfolio_configurations": 558,
+  "independent_trials": false,
+  "recording_order": "trial-file creation order captured before publishing, not a trading chronology"
+}

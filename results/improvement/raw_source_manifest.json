@@ -1,0 +1,12 @@
+{
+  "All_external.csv": {
+    "url": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv",
+    "bytes": 5731397037,
+    "sha256": "5d4c018036bd82ca821da71b7a9c0c7db3289642e0fc6f897ea69f4a0c5135c3"
+  },
+  "headlines.parquet": {
+    "url": "https://huggingface.co/datasets/ashraq/financial-news/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+    "bytes": 142578550,
+    "sha256": "38a7b312ff9f381803f7c76e6f56ae6d342353a88b40dc8d883e52ee3545d7f5"
+  }
+}

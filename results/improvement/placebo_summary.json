@@ -1,0 +1,12 @@
+{
+  "robust_primary": {
+    "fraction_shuffled_at_least_observed": 0.3,
+    "permutation_count": 20.0,
+    "median_shuffled_return": 0.20181677300532752
+  },
+  "seen_period_champion": {
+    "fraction_shuffled_at_least_observed": 0.0,
+    "permutation_count": 20.0,
+    "median_shuffled_return": 0.24343623273329562
+  }
+}

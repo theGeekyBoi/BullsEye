@@ -1,5 +1,12 @@
 # BullsEye
 
+The expanded research is on this branch: see [the improvement guide](RUN_IMPROVEMENT_STUDY.md),
+[updated eight-page report](output/pdf/BullsEye_Improvement_Report.pdf), and
+[complete experiment ledger](results/improvement/all_portfolio_attempts.csv).
+Run `python -m streamlit run dashboard/improvement.py --server.port 8502`.
+The historical champion returned 33.5% on seen 2022-2023 dates, but failed to beat
+equal weight in the later 2024 confirmation. Both findings are retained.
+
 BullsEye is a course project that ranks 50 stocks by expected five-trading-session return relative to SPY. Forecasts use information available at the prediction close. The target measures the stock's return minus SPY's from the next session's open to the fifth session's close.
 
 ## Setup
