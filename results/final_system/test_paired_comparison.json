@@ -1,0 +1,11 @@
+{
+  "scope": "matched_news",
+  "mean_daily_rank_difference_fusion_minus_price": -0.008926747529118258,
+  "paired_ten_session_block_95_interval": [
+    -0.07588840553172113,
+    0.06085174452624088
+  ],
+  "block_repetitions": 2000,
+  "block_sessions": 10,
+  "date_count": 496
+}

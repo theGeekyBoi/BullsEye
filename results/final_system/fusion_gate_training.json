@@ -1,0 +1,51 @@
+{
+  "kind": "gate",
+  "epochs": 200,
+  "seed": 5424,
+  "hidden_units": 8,
+  "learning_rate": 0.005,
+  "weight_decay": 0.01,
+  "training_losses": [
+    {
+      "epoch": 0,
+      "mse_pp_squared": 12.657795906066895
+    },
+    {
+      "epoch": 20,
+      "mse_pp_squared": 12.618548393249512
+    },
+    {
+      "epoch": 40,
+      "mse_pp_squared": 12.585254669189453
+    },
+    {
+      "epoch": 60,
+      "mse_pp_squared": 12.566370010375977
+    },
+    {
+      "epoch": 80,
+      "mse_pp_squared": 12.559351921081543
+    },
+    {
+      "epoch": 100,
+      "mse_pp_squared": 12.556709289550781
+    },
+    {
+      "epoch": 120,
+      "mse_pp_squared": 12.555367469787598
+    },
+    {
+      "epoch": 140,
+      "mse_pp_squared": 12.554553031921387
+    },
+    {
+      "epoch": 160,
+      "mse_pp_squared": 12.554083824157715
+    },
+    {
+      "epoch": 180,
+      "mse_pp_squared": 12.55379581451416
+    }
+  ],
+  "training_rows": 4200
+}

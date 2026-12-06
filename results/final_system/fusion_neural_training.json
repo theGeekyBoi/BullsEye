@@ -1,0 +1,51 @@
+{
+  "kind": "neural",
+  "epochs": 200,
+  "seed": 5424,
+  "hidden_units": 8,
+  "learning_rate": 0.005,
+  "weight_decay": 0.01,
+  "training_losses": [
+    {
+      "epoch": 0,
+      "mse_pp_squared": 12.834712028503418
+    },
+    {
+      "epoch": 20,
+      "mse_pp_squared": 12.576860427856445
+    },
+    {
+      "epoch": 40,
+      "mse_pp_squared": 12.503827095031738
+    },
+    {
+      "epoch": 60,
+      "mse_pp_squared": 12.487886428833008
+    },
+    {
+      "epoch": 80,
+      "mse_pp_squared": 12.479703903198242
+    },
+    {
+      "epoch": 100,
+      "mse_pp_squared": 12.473640441894531
+    },
+    {
+      "epoch": 120,
+      "mse_pp_squared": 12.46656322479248
+    },
+    {
+      "epoch": 140,
+      "mse_pp_squared": 12.452662467956543
+    },
+    {
+      "epoch": 160,
+      "mse_pp_squared": 12.42285442352295
+    },
+    {
+      "epoch": 180,
+      "mse_pp_squared": 12.376250267028809
+    }
+  ],
+  "training_rows": 4200
+}

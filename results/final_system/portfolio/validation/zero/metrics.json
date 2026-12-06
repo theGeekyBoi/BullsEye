@@ -1,0 +1,18 @@
+{
+  "net_return": 0.0,
+  "annualized_return": 0.0,
+  "sharpe": null,
+  "max_drawdown": 0.0,
+  "turnover": 0.0,
+  "total_costs": 0.0,
+  "cost_drag": 0.0,
+  "n_trades": 0,
+  "avg_positions": 0.0,
+  "n_sessions": 251,
+  "n_periods": 50,
+  "period_compounded_port": 0.0,
+  "start_date": "2021-01-05",
+  "end_date": "2021-12-31",
+  "spy_net_return": 0.3075008667687409,
+  "equal_weight_net_return": 0.3319438668072521
+}

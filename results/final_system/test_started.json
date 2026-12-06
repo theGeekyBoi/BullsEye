@@ -1,0 +1,8 @@
+{
+  "frozen_config_sha256": "731ea64d84bc53f3af86054474a0efd0b571578a44df13ff1c6d4de243d0229e",
+  "prediction_sha256": "a4967bc94b71296bec0e0e73163ac8fdc95ef410288654ab02a8bdb56260b60b",
+  "price_training_rows": 61729,
+  "news_training_rows": 17228,
+  "test_rows": 24800,
+  "note": "All test predictions generated before reading test target values"
+}

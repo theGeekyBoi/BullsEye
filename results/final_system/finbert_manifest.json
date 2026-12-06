@@ -1,0 +1,18 @@
+{
+  "model": "ProsusAI/finbert",
+  "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+  "headlines": 96338,
+  "headline_cache_sha256": "5f1b9a0da128b299f6c45b4f752f0f697fdeaeff5696258fa6b27e3f89c2515f",
+  "scores_sha256": "e0ec6ed5024394b0003b4fe1c4352b306fff392ff556e86adc91e8f06355792d",
+  "batch_size": 64,
+  "max_tokens": 128,
+  "device": "cuda",
+  "half_precision": true,
+  "seconds": 49.44625999999698,
+  "trainable_finbert_parameters": 0,
+  "id2label": {
+    "0": "positive",
+    "1": "negative",
+    "2": "neutral"
+  }
+}

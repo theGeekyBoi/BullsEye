@@ -1,0 +1,18 @@
+{
+  "net_return": 0.15013981215635352,
+  "annualized_return": 0.07304595304732642,
+  "sharpe": 0.4537143445759976,
+  "max_drawdown": -0.24486611985947693,
+  "turnover": 28.984964531613162,
+  "total_costs": 2817.364567872483,
+  "cost_drag": 0.02817364567872483,
+  "n_trades": 1662,
+  "avg_positions": 37.41,
+  "n_sessions": 500,
+  "n_periods": 100,
+  "period_compounded_port": 0.19235844149647385,
+  "start_date": "2022-01-04",
+  "end_date": "2023-12-29",
+  "spy_net_return": 0.023250957781779658,
+  "equal_weight_net_return": 0.17428430617365342
+}

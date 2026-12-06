@@ -1,3 +1,10 @@
 data/quantitative_dataset/quant_dataset_30day.csv filter=lfs diff=lfs merge=lfs -text
 data/qualitative_dataset/*.csv filter=lfs diff=lfs merge=lfs -text
 data/nasdaq_news_coverage_matrix_2020_2023.csv filter=lfs diff=lfs merge=lfs -text
+
+# Preserve artifact bytes and PDF cross-reference offsets on every checkout.
+*.pdf binary
+*.png binary
+*.parquet binary
+*.joblib binary
+*.gz binary
