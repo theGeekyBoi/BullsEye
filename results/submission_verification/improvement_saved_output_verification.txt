@@ -1,0 +1,1 @@
+[verify] Reproduced finalist returns and checked frozen hashes; original study remains separate

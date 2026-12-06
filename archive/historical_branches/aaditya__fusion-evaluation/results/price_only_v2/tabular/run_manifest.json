@@ -1,0 +1,139 @@
+{
+  "chosen": {
+    "ridge": {
+      "selected_from": "2018-2020 rolling validation",
+      "family": "ridge",
+      "lookback": 5,
+      "alpha": 100.0,
+      "market": true,
+      "volume": false,
+      "fold_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "fold_ranking": [
+        0.03045354727256756,
+        0.05279410549644959,
+        0.07298803392324674
+      ],
+      "fold_mae_pp": [
+        2.2791535347838963,
+        2.0946793203655583,
+        3.4295157751462546
+      ],
+      "mean_ranking": 0.05207856223075463,
+      "mean_mae_pp": 2.6011162100985694,
+      "feature_names": [
+        "company_return_1",
+        "company_return_3",
+        "company_return_4",
+        "company_volatility_5",
+        "company_intraday_5",
+        "company_range_5",
+        "company_last_intraday",
+        "company_last_range",
+        "spy_return_1",
+        "spy_return_3",
+        "spy_return_4",
+        "spy_volatility_5",
+        "spy_intraday_5",
+        "spy_range_5",
+        "spy_last_intraday",
+        "spy_last_range",
+        "relative_return_1",
+        "relative_return_3",
+        "relative_return_4",
+        "sector_Communication",
+        "sector_Consumer",
+        "sector_Energy",
+        "sector_Financial services",
+        "sector_Health care",
+        "sector_Industrial",
+        "sector_Technology",
+        "sector_Utilities"
+      ]
+    },
+    "xgboost": {
+      "selected_from": "2018-2020 rolling validation",
+      "family": "xgboost",
+      "lookback": 5,
+      "depth": 2,
+      "market": true,
+      "volume": false,
+      "fold_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "fold_ranking": [
+        0.03209595664463497,
+        0.04098375960567964,
+        0.09618726144095775
+      ],
+      "fold_mae_pp": [
+        2.259398957786309,
+        2.0960659262441435,
+        3.4338032416075284
+      ],
+      "mean_ranking": 0.056422325897090786,
+      "mean_mae_pp": 2.5964227085459934,
+      "best_rounds_by_fold": [
+        70,
+        70,
+        10
+      ],
+      "fixed_final_rounds": 70,
+      "feature_names": [
+        "company_return_1",
+        "company_return_3",
+        "company_return_4",
+        "company_volatility_5",
+        "company_intraday_5",
+        "company_range_5",
+        "company_last_intraday",
+        "company_last_range",
+        "spy_return_1",
+        "spy_return_3",
+        "spy_return_4",
+        "spy_volatility_5",
+        "spy_intraday_5",
+        "spy_range_5",
+        "spy_last_intraday",
+        "spy_last_range",
+        "relative_return_1",
+        "relative_return_3",
+        "relative_return_4",
+        "sector_Communication",
+        "sector_Consumer",
+        "sector_Energy",
+        "sector_Financial services",
+        "sector_Health care",
+        "sector_Industrial",
+        "sector_Technology",
+        "sector_Utilities"
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    123
+  ],
+  "development_data_sha256": "43ed5ba29fcf8f1c3434fef374bf56cd935d81adee62f4116df811ab794fc79a",
+  "company_list_sha256": "1020be86aa312a67a909c2d0cc6e76f4bc712603ed1ec9c9718a9b3cfd86801a",
+  "training_years": [
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "validation_year": 2021,
+  "reserved_test_years": [
+    2022,
+    2023
+  ],
+  "train_rows": 50100,
+  "validation_rows": 12350,
+  "xgboost_version": "3.4.1",
+  "sklearn_version": "1.9.1"
+}

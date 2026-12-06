@@ -1,0 +1,31 @@
+
+2026-12-06 15:31:18.221 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Traceback (most recent call last):
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\reporting\dashboard_smoke.py", line 27, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\reporting\dashboard_smoke.py", line 9, in main
+    original=AppTest.from_file(str(ROOT/'dashboard/app.py'),default_timeout=60).run()
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 845, in run
+    return self._tree.run(timeout=timeout)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 4396, in run
+    result = self._runner._run(
+        widget_states, timeout=timeout, fragment_id=fragment_id
+    )
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 725, in _run
+    self._tree = script_runner.run(
+                 ~~~~~~~~~~~~~~~~~^
+        widget_state,
+        ^^^^^^^^^^^^^
+    ...<3 lines>...
+        context_info=context_info,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 236, in run
+    require_widgets_deltas(self, timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\ado19\Documents\Codex\2026-10-11\rea\work\BullsEye-latest\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 315, in require_widgets_deltas
+    raise RuntimeError(err_string)
+RuntimeError: AppTest script run timed out after 60(s)

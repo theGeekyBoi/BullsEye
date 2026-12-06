@@ -1,0 +1,84 @@
+{
+  "utc_completed": "2026-12-06T21:03:05.686269+00:00",
+  "commands": [
+    {
+      "check": "pipeline_tests",
+      "utc_started": "2026-12-06T20:28:38.340844+00:00",
+      "command": [
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_improvement.py",
+        "tests/test_final_system.py",
+        "fusion/tests",
+        "price_only_v2/tests",
+        "--import-mode=importlib",
+        "-q",
+        "--junitxml",
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\results\\submission_verification\\pipeline_tests.xml"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 20.517380899982527
+    },
+    {
+      "check": "simulator_tests",
+      "utc_started": "2026-12-06T20:28:58.858326+00:00",
+      "command": [
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "--junitxml",
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\results\\submission_verification\\simulator_tests.xml"
+      ],
+      "cwd": "simulator",
+      "exit_code": 0,
+      "seconds": 3.206929299980402
+    },
+    {
+      "check": "original_saved_output_verification",
+      "utc_started": "2026-12-06T20:29:02.065317+00:00",
+      "command": [
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bullseye.verify"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 12.726609600009397
+    },
+    {
+      "check": "improvement_saved_output_verification",
+      "utc_started": "2026-12-06T20:29:14.791991+00:00",
+      "command": [
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\.venv\\Scripts\\python.exe",
+        "-m",
+        "improvement.verify"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 5.697498099994846
+    },
+    {
+      "check": "dashboard_smoke",
+      "utc_started": "2026-12-06T21:02:58.604120+00:00",
+      "command": [
+        "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\.venv\\Scripts\\python.exe",
+        "reporting/dashboard_smoke.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "seconds": 6.430183900054544
+    }
+  ],
+  "historical_artifacts_hash_verified": 176,
+  "portable_archives_integrity": true,
+  "frozen_working_hash_checks": [
+    "final_system",
+    "improvement"
+  ],
+  "all_passed": true,
+  "no_training_or_selection_performed": true
+}

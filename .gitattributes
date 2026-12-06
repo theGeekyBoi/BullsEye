@@ -13,3 +13,12 @@ data/nasdaq_news_coverage_matrix_2020_2023.csv filter=lfs diff=lfs merge=lfs -te
 results/improvement/*.json -text whitespace=cr-at-eol
 results/improvement/*.jsonl -text whitespace=cr-at-eol
 results/improvement/*.sha256 -text whitespace=cr-at-eol
+
+# Final submission evidence and archived source copies must retain byte hashes.
+results/final_system/** -text whitespace=cr-at-eol
+CURRENT_COMPANIES.csv -text whitespace=cr-at-eol
+archive/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+artifacts/historical_models/** -text whitespace=cr-at-eol
+*.zip binary
+*.pt binary
+*.npz binary

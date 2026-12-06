@@ -1,0 +1,23 @@
+{
+  "final_branch": "Final-Bullseye-Implementation",
+  "research_base": "e72e685",
+  "archived_records": 176,
+  "archival_and_frozen_index_hash_checks": "PASS",
+  "master_guide_local_links": "PASS: no missing local targets",
+  "git_lfs_fsck": "PASS",
+  "main_research_figures": 14,
+  "credential_pattern_scan": "PASS: no matching credentials in new archival text",
+  "historical_index_normalization_issue": "One model-comparison CSV was detected and exact-byte preservation fixed before passing",
+  "archives": {
+    "BullsEye_Improvement_Submission.zip": {
+      "bytes": 65379931,
+      "sha256": "65755c888dcf8aafd054a9f85c427f408f0290ec1d9d6dce8308eadb8a2e04f1",
+      "integrity": "PASS"
+    },
+    "BullsEye_Submission.zip": {
+      "bytes": 27908570,
+      "sha256": "bd65e9353533f8960bc255ca2281453096af749f313a1f6c926b63278a0bfb2f",
+      "integrity": "PASS"
+    }
+  }
+}

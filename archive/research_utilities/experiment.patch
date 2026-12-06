@@ -1,0 +1,70 @@
+*** Begin Patch
+*** Update File: price_refinement/experiment.py
+@@
+     ("rank_peer", "rank", "peer", 42),
+     ("rank_peer_seed123", "rank", "peer", 123),
++    ("ridge_monthly_1y", "monthly_1y", "base", 42),
++    ("ridge_monthly_2y", "monthly_2y", "base", 42),
++    ("ridge_rank_target", "ridge_rank_target", "base", 42),
+ )
+@@
+ def fit_model(kind, x, y, keys, seed):
+-    if kind in ("ridge", "ridge_recency", "huber"):
++    if kind in ("ridge", "ridge_recency", "huber", "ridge_rank_target"):
+         estimator = HuberRegressor(max_iter=500) if kind == "huber" else Ridge(alpha=100)
+         model = make_pipeline(StandardScaler(), estimator)
+         fit_args = {}
+@@
+-        model.fit(x, y * 100, **fit_args)
++        if kind == "ridge_rank_target":
++            ranks = pd.Series(y, index=keys.index).groupby(keys.prediction_date).rank(pct=True) - 0.5
++            model.fit(x, ranks)
++            # Fixed conservative scale. The resulting scores remain in decimal return units.
++            return {"kind": "linear", "model": model, "scale": 0.02}
++        model.fit(x, y * 100, **fit_args)
+@@
+-        return model.predict(x) / 100
++        return model.predict(x) * bundle.get("scale", 0.01)
+@@
+ def pack_predictions(keys, predictions):
+@@
+         for name, values in predictions.items()], ignore_index=True)[COLUMNS]
+ 
+ 
++def monthly_ridge(frame, x, target, valid, lookback_years):
++    """Refit at each month's first close using only already completed targets."""
++    forecast = pd.Series(index=frame.index[valid], dtype=float)
++    dates = frame.loc[valid, "prediction_date"]
++    for _, month in dates.groupby(dates.dt.to_period("M")):
++        cutoff = month.min()
++        train = ((frame.prediction_date >= cutoff - pd.DateOffset(years=lookback_years))
++                 & (frame.exit_date < cutoff))
++        bundle = fit_model("ridge", x.loc[train], target[train], frame.loc[train], 42)
++        forecast.loc[month.index] = predict_model(bundle, x.loc[month.index])
++    return forecast.to_numpy()
++
++
+ def fit_fold(frame, features, simple, year, configs):
+     train, valid = split_mask(frame, 2017, year - 1, year)
+     target = frame.target_excess_return.to_numpy()
+-    predictions, models = {"zero": np.zeros(valid.sum()), "trend_raw": simple["trend"][valid]}, {}
++    predictions = {"zero": np.zeros(valid.sum()), "trend_raw": simple["trend"][valid],
++                   "trend_shrunk": 0.05 * simple["trend"][valid]}
++    models = {"trend_shrunk": {"kind": "signal", "feature": "trend", "calibration": (0.0, 0.05)}}
+@@
+     for name, kind, feature_set, seed in configs:
+         x = features[feature_set]
++        if kind.startswith("monthly_"):
++            predictions[name] = monthly_ridge(frame, x, target, valid, int(kind[-2]))
++            continue
+@@
+-                if not name.endswith("seed123") and all(score is not None for score in scores)]
++                if not name.endswith("seed123") and not name.startswith("ridge_monthly")
++                and all(score is not None for score in scores)]
+@@
+-    return chosen if np.mean(rows[chosen]) > baseline else "trend"
++    return chosen if np.mean(rows[chosen]) > baseline else "trend_shrunk"
+@@
+-        "selection": "Highest average daily rank correlation over earlier folds only. Seed 123 runs are diagnostics. Use scaled trend if the best trial does not beat raw trend.",
++        "selection": "Highest average daily rank correlation over earlier folds only. Seed 123 and monthly refits are diagnostics. Use 5% scaled trend if the best fixed trial does not beat raw trend.",
+*** End Patch

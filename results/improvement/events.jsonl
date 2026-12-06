@@ -420,3 +420,4 @@
 {"utc": "2026-12-06T19:37:28.124367+00:00", "stage": "report", "message": "Generated improvement report and editable source from real saved results", "pdf": "C:\\Users\\ado19\\Documents\\Codex\\2026-10-11\\rea\\work\\BullsEye-latest\\output\\pdf\\BullsEye_Improvement_Report.pdf"}
 {"utc": "2026-12-06T19:41:41.746370+00:00", "stage": "verify", "message": "Reproduced finalist returns and frozen-model scores; original study remains separate"}
 {"utc": "2026-12-06T19:43:42.535276+00:00", "stage": "provenance", "message": "Recorded exact hashes and public download URLs for earlier raw news sources"}
+{"utc": "2026-12-06T20:29:19.997886+00:00", "stage": "verify", "message": "Reproduced finalist returns and checked frozen hashes; original study remains separate", "saved_model_inference_checks": 2}

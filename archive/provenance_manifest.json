@@ -1,0 +1,1263 @@
+{
+  "base_commit": "e72e685",
+  "records": [
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/.gitattributes",
+      "origin": "git:aaditya/fusion-evaluation:.gitattributes",
+      "bytes": 374,
+      "sha256": "1999ce23ffaeece2bd32049bc2a881e5c36d4e1caeaaf4a54f80eddb794f2f96",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "bc41aff3b6b9deee0dba0e40ebf747965502753b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/.gitignore",
+      "origin": "git:aaditya/fusion-evaluation:.gitignore",
+      "bytes": 679,
+      "sha256": "3b82b2254e1089b92f539c8ef7dbe9e90cabc455b397aa2f01de669f66a80283",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "2ab2ef5f56a24c1a51819c0a458ece40e02ce210"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/COMPANIES.csv",
+      "origin": "git:aaditya/fusion-evaluation:COMPANIES.csv",
+      "bytes": 2801,
+      "sha256": "1020be86aa312a67a909c2d0cc6e76f4bc712603ed1ec9c9718a9b3cfd86801a",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "74fdf592fc16dbadc2797b450468e738427bce2b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/DATA_AUDIT.md",
+      "origin": "git:aaditya/fusion-evaluation:DATA_AUDIT.md",
+      "bytes": 4231,
+      "sha256": "987566502cea36bd7f451f096643c15b1e58b3a9dde9b144cadf72f088215a4c",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "6a94a0be2176d538626aac9e5f6446f924e5f327"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/EXPERIMENT_CONTRACT.md",
+      "origin": "git:aaditya/fusion-evaluation:EXPERIMENT_CONTRACT.md",
+      "bytes": 8586,
+      "sha256": "5de552dd3a4f61bfe1ab0c66c68d863885541f64aa96cb13fdb6b90eee15acd0",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "4bb57a651695882ef9015d97505707fee464093b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/INTEGRATION_GUIDE.md",
+      "origin": "git:aaditya/fusion-evaluation:INTEGRATION_GUIDE.md",
+      "bytes": 3638,
+      "sha256": "cf3b599580842d5bd4839758a0d683bfccc6af7169d9cf4cad0944e64a066215",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "34486e360398d16b4670359b2551a4d49bba4122"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/PROJECT_RULES.md",
+      "origin": "git:aaditya/fusion-evaluation:PROJECT_RULES.md",
+      "bytes": 4771,
+      "sha256": "4c4304e412b6c95b8a9c64aab74d2290fa0f9a337d57a045a515a2bfe60f844b",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "5dc4127ed054b0a15ae78b7024dae651354634b1"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/README.md",
+      "origin": "git:aaditya/fusion-evaluation:README.md",
+      "bytes": 4607,
+      "sha256": "5662659bad05b2a07f9a468c77ddac474f48735a900cc7299c797460c70f87be",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "be7c64586e7dbc2899ac68140f4332e32092d5f1"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/01_INITIAL_DATASET_PREPARATION.md",
+      "origin": "git:aaditya/fusion-evaluation:To Do/01_INITIAL_DATASET_PREPARATION.md",
+      "bytes": 10049,
+      "sha256": "82352b76572d812479d55344554b43114ddc55209956480194847e610af136f0",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "f1f2633ee98032450c0bdcd36a11c44a3e788649"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/02_CURRENT_NEWS_COVERAGE.md",
+      "origin": "git:aaditya/fusion-evaluation:To Do/02_CURRENT_NEWS_COVERAGE.md",
+      "bytes": 3546,
+      "sha256": "be840521fba3773b0d251d2a4a3b0c7faa32adaf649717f2056a51053b71d323",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "3a85b140d03d77953977dfe0a8e81088fbad07d9"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/03_QUALITATIVE_GAP_AND_MODEL_PLAN.md",
+      "origin": "git:aaditya/fusion-evaluation:To Do/03_QUALITATIVE_GAP_AND_MODEL_PLAN.md",
+      "bytes": 9948,
+      "sha256": "a73ba19de120786db26978b45cd1cb604062f56096ad4dbde6a95ea90ef67bc6",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "6ac8c9561382e570b470021db8542ab508906c30"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/04_TEAM_BRANCH_HANDOFF.md",
+      "origin": "git:aaditya/fusion-evaluation:To Do/04_TEAM_BRANCH_HANDOFF.md",
+      "bytes": 3152,
+      "sha256": "1c3d1684ba1a3f35c5c9c4c016b32b857ba60bc1afe01ee22b118d393e81262f",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "0f70cc6a7eb00002af3f2fb2f7c8ed9edcc7c2d3"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/05_DHRUV_SMALL_GAPS_AND_COMPARISON.md",
+      "origin": "git:aaditya/fusion-evaluation:To Do/05_DHRUV_SMALL_GAPS_AND_COMPARISON.md",
+      "bytes": 4208,
+      "sha256": "b07a3ef183da534d2d2048a5d891f651045acc565541a6dba244dd9008a4adf6",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "80467714e414413d0a29e2ec5589ef86373306bd"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/dhruv_news_comparison/headline_eligibility_2020_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:To Do/dhruv_news_comparison/headline_eligibility_2020_2021.csv",
+      "bytes": 4186578,
+      "sha256": "c683ee0015d00e6ad1e99d539d63656c4f6b9412d1f801ca06c264386535260e",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "9f234977ade13ce6d1c4fb59330c1a75ce8c7c02"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/dhruv_news_comparison/priority_company_months.csv",
+      "origin": "git:aaditya/fusion-evaluation:To Do/dhruv_news_comparison/priority_company_months.csv",
+      "bytes": 471,
+      "sha256": "e7eef8060b30bda7900b338e764068276b5a6d3e12a3d9330302b8a3ffa88eb6",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "f875a9334e7a9503bcf2a522940c8bb04080840d"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/dhruv_news_comparison/supplemental_story_index.csv",
+      "origin": "git:aaditya/fusion-evaluation:To Do/dhruv_news_comparison/supplemental_story_index.csv",
+      "bytes": 719472,
+      "sha256": "9f4c754f04c5fd88150fd096edb1c1ce3e83df554db063782488b9aab98b1ab2",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "4c9eaf932e57282ea5de3213e540746b0824ea1c"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/To Do/dhruv_news_comparison/verified_headlines_template.csv",
+      "origin": "git:aaditya/fusion-evaluation:To Do/dhruv_news_comparison/verified_headlines_template.csv",
+      "bytes": 44,
+      "sha256": "e8e49e7b77d882fc8ea61fbc90d2cc995f4a9430659336c257ad0c4b0e7fdde0",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "6147c50d0b65229cc1efa097daffe99b4c078a6f"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/fusion/README.md",
+      "origin": "git:aaditya/fusion-evaluation:fusion/README.md",
+      "bytes": 7320,
+      "sha256": "05a0ec77c004af454f4ad104414732073e7286e371bcabcc1384353e73b06f3c",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c0011fc36dbe11ed87f1a7fc2ae1c3731429ce75"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/fusion/combine.py",
+      "origin": "git:aaditya/fusion-evaluation:fusion/combine.py",
+      "bytes": 3536,
+      "sha256": "7bb18efc680b25adc0e9e420f12775529f24447644f659a9f1058d9f7d68eca8",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "9f1628ee56ef58bdbebaff75a20acc96fb46226d"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/fusion/evaluate.py",
+      "origin": "git:aaditya/fusion-evaluation:fusion/evaluate.py",
+      "bytes": 3847,
+      "sha256": "25308b0ad39028bb4271bf9e8cc2a4bb861da51fb4ddf770efe894771d364de3",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "7bde9c955d82c46b11c2513d74cf32058383bfcc"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/fusion/replay_inputs.py",
+      "origin": "git:aaditya/fusion-evaluation:fusion/replay_inputs.py",
+      "bytes": 3574,
+      "sha256": "55d2acafc58ca63c267e8d7f6a5a12fcdf41962d62390fa60b64a9df38b8ecdd",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "baad05b4a1cc162e0f53efd594f70fb6d6390d1c"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/fusion/run.py",
+      "origin": "git:aaditya/fusion-evaluation:fusion/run.py",
+      "bytes": 6709,
+      "sha256": "9b5c65b79c0bd34b9ca8338833fd560e1acd03ba64778ec28b5da03d1110508c",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "b16781a0725e0f9429d37b2d626b88fece44c4dc"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/README.md",
+      "origin": "git:aaditya/fusion-evaluation:price_only/README.md",
+      "bytes": 3827,
+      "sha256": "04d57dd81109a35e67bea1880ed2fd7b30786d76ac267f3a5dfaab1d39eccc1d",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "e3620307d15ffd6143c9c3d4d9d54cc0159fa63f"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/__init__.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only/__init__.py",
+      "bytes": 50,
+      "sha256": "645b5aa8497aa56db56603b30dcfe3f2e7575683ad821e7c39fac425b070db31",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "5931a6b21985a386c3629ad226ff0a4f328d3f04"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/data.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only/data.py",
+      "bytes": 7372,
+      "sha256": "ff71e610008eaedc17c0876bfb7768273fbbaedac3f06d08ad5c9b17ea4096b9",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c747a0b69413ab396870a3016ec2c2ba61b480d7"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/tests/test_pipeline.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only/tests/test_pipeline.py",
+      "bytes": 3641,
+      "sha256": "0ba33890df99249d11f43ae2bc3615659125250996cf3af01e1a28680b9086b5",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "8e0b263c3ba9b7dbdee6875ef6b875fe4332d054"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/train.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only/train.py",
+      "bytes": 15430,
+      "sha256": "4cf7aabfcdd23fd5b0f1b30c8642df751f688822515e8e61c138680f20172dfd",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "34f44f2bd013368d0c2455e83e13709538f4a3d4"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only/verify_results.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only/verify_results.py",
+      "bytes": 3922,
+      "sha256": "e20c3ff36eef73875ae8c050a3952e665e41c7b51e226fd175cce0033b23877c",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "fb6ef2e0b726a1abafeb24a4b1d129158307260a"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/README.md",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/README.md",
+      "bytes": 7565,
+      "sha256": "0e9e19b59f278df83c56b39352c539d30bb4e3d6a9eaa44baf96e746a7d188b7",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "239bf85c5dc97016d0d9d02281175867f2593c7e"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/audit.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/audit.py",
+      "bytes": 9689,
+      "sha256": "e31871613065d60535dccb09bb87334def6b23cd0f2a5efb750c8f9d0261ae3e",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "0fe8ba541e0e19f29f51b7d96508d24e85510a44"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/audit_current.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/audit_current.py",
+      "bytes": 6080,
+      "sha256": "64e89de08a316ed405c879affe302f1bf73666746e35192d9b7b1c1e372f360d",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "695446ff838afbf3a3950fb4f2c109d39045ff36"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/audit_news_coverage.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/audit_news_coverage.py",
+      "bytes": 6912,
+      "sha256": "e1d4507fd0b57120ae0f953f37e334cf146a78ee7ef77dbb2927186e2cd59464",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c02822b9e02cfd56d00e9002efb17f79ff823a1b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/audit_prototype.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/audit_prototype.py",
+      "bytes": 2302,
+      "sha256": "4d831d79ced5ffce81af5effeaf352945fafbf875d44164aa709b2ee0217ff4b",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "25c044780dfbcc31e49747f62805ee1ea74b8e82"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/build_dataset.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/build_dataset.py",
+      "bytes": 5535,
+      "sha256": "0f84c3ec603e4df13b459fc352e0648f4e7afb735ce440434b1301aef1bb630c",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "2af1639a003d9701e1796cdbcb6a4723c2683735"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/evaluate.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/evaluate.py",
+      "bytes": 7640,
+      "sha256": "5e6dfc5e0dfb1220ba6ff5d37bdb874fa7c12af369557bd0e0090b6b0b01a572",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "d2dd96fd67444f02e1a75303d124279e03018911"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/fetch_prices.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/fetch_prices.py",
+      "bytes": 6559,
+      "sha256": "7aea6ce10867713b074084c43a66e6ab426c423396f2c59f9e621e8c2b90a0a8",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "6d2f68f9b82456e8055b4d7c3626b796e6204f67"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/predict.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/predict.py",
+      "bytes": 3695,
+      "sha256": "b1a8e0a3651a8c000c5a7ce2d4d24d6c4acf4cae784f37ef6d0e71e062d5f33b",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "41ae4ea68961f28af4ac98b852c875dfb6bf7cea"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/train_lstm.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/train_lstm.py",
+      "bytes": 7067,
+      "sha256": "a98f81deafcc3d3e54c89511251e6bef91886fbc87e0f04c13df768810fec2fe",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "928b32c9e01fad53ca04123db9e9892da5a4a9df"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/train_tabular.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/train_tabular.py",
+      "bytes": 8278,
+      "sha256": "8af4eba981429824851cffb8886fa57a95ff91bd6c5395e624133ea864c6d854",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "d4dfc2ab990eb1ea44a7559f78aa2a96cc0732ff"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/verify.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/verify.py",
+      "bytes": 3386,
+      "sha256": "fb51a70a9c421b5372131d2f4a62d91c762359f9a5ac7cc0c784da2b00ac3875",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "436b3d5402e43a814c9203e260af39a3250ea338"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_only_v2/verify_inference.py",
+      "origin": "git:aaditya/fusion-evaluation:price_only_v2/verify_inference.py",
+      "bytes": 1985,
+      "sha256": "4b0451b3405dfd7c435c7a8372afa9bcd400304be243e493afb201ca305a03bc",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "d67eb378456bef81de46a73c3e672ee4a2052d52"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_refinement/daily_prices.py",
+      "origin": "git:aaditya/fusion-evaluation:price_refinement/daily_prices.py",
+      "bytes": 5771,
+      "sha256": "b70dedda8a6d8787d3f426c4da77883d244de344acee2a78841d6955e76daa8a",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c76b0811ac36edbde0d2816c2dfa936c9c8c55e2"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_refinement/experiment.py",
+      "origin": "git:aaditya/fusion-evaluation:price_refinement/experiment.py",
+      "bytes": 16090,
+      "sha256": "debd948f57fca3af08f3f899316ee05755d792e0263903252de16f856b52ffc6",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "9af25e2ed87a5428c3c54464ea9235dc59758003"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/price_refinement/study.py",
+      "origin": "git:aaditya/fusion-evaluation:price_refinement/study.py",
+      "bytes": 12277,
+      "sha256": "70d15b95ee74d2d5271438b9e1483448223c3d37f9c98e787d3f8e925c9bb1db",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "e1b7a99a76ddddf92526c31da15a7d49f7dbf615"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/NEWS_BACKFILL.md",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/NEWS_BACKFILL.md",
+      "bytes": 6494,
+      "sha256": "3d56ff13408570e660285a40db27c44cdf2e4096c43d45c67c988d5d4bc450b9",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "fe7291ea20bc447eab5fcaa6b60035d94c2e1c0a"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/README.md",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/README.md",
+      "bytes": 4142,
+      "sha256": "1ccea182c8e4abeb866a633f956ca978b2b28d0503f72c490fa9bedee96157f4",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "78edb59b99119f77f12801514260e8a402e7a60b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/append_verified_headlines.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/append_verified_headlines.py",
+      "bytes": 4495,
+      "sha256": "690daf9738593e19d6c52a05cd575a5376afd436fe287a6b4f880b526378c467",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "e12404c7e0d1874f4e75a73baa874eac58147570"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/audit_nasdaq_coverage.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/audit_nasdaq_coverage.py",
+      "bytes": 4511,
+      "sha256": "6209438cfdc1afc1bc7b0f091a4ed068cab599df20ad8d9fdf1a76c584b5e960",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "2d4f1d9f936ad782deffab18f6dfc0dc2b8abd13"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/audit_ticker_mappings.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/audit_ticker_mappings.py",
+      "bytes": 5875,
+      "sha256": "fa812461e8b41c5282e97021048662617938973c581dcaca6977448bd09cebb2",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "93af1c8c4b8b687a7d9a9506979928d5ee1a3d63"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/backfill_news_gaps.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/backfill_news_gaps.py",
+      "bytes": 20177,
+      "sha256": "0485e7eb9acd4975b4365bb8c0736d51ce8d8332e29eb6417a0013ad6b8b57d6",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "26e32f7993bd7a7b89247c06469c5d39803e62a9"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/build_company_day_news_windows.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/build_company_day_news_windows.py",
+      "bytes": 5982,
+      "sha256": "914e450cba2eb4b580cc2881de76bc94a1fa7511ee3966e42edcef2cc892af99",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "7394202f18bdbe13ab89671fbd43bc47db623077"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/fetch_backfill_sources.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/fetch_backfill_sources.py",
+      "bytes": 3089,
+      "sha256": "cc8a38fe4c109010c7e82bd48a69720a57a0e9ff6ef57c9d37c917d8a7a26deb",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "84ee3aee339434ec8079772779c2e92ad4726f1b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/fetch_linde_releases.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/fetch_linde_releases.py",
+      "bytes": 1122,
+      "sha256": "fa551dcc5fe3a026b67fb218b0735a40eb32383855bb5bc23bbfbaa7006f42cd",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "4ff8da9d836572d54290f7e9cc830f2f6a117c57"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/fetch_palantir_rtx_archives.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/fetch_palantir_rtx_archives.py",
+      "bytes": 2287,
+      "sha256": "93add015cadef8f3b51a2edba1014fe75b71feae60eda99932373622b41bb565",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "bf91e376450cabca2c98f8ad046ba62f4a5a5564"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/prepare_nasdaq_article_links.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/prepare_nasdaq_article_links.py",
+      "bytes": 11479,
+      "sha256": "e4fbc912e18ef9696bc82d566782ea093d99b0994c0c171adccc992a645522d3",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "18f019c4fd2e82f78a32c0aee5f0e0f7a1518be2"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/qual_prep.ipynb",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/qual_prep.ipynb",
+      "bytes": 172319,
+      "sha256": "2096b270e2a86bd0678f45ce4c68a754b92a0d9289bcf222983f20f86da1f3d0",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "09577b52e67172dd09aa029bce09c9b83e45a9a1"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/qualitative_prep/sample_yahoo_news_archive.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/qualitative_prep/sample_yahoo_news_archive.py",
+      "bytes": 3484,
+      "sha256": "cc3f699749365351c6dcb5ecf567eea7692720caa6ad63c0a991e64d74485017",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "8746f6d623d18be675317ae9e0dc30884a7c9cd9"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/quantitative_prep/05_build_30day_dataset.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/quantitative_prep/05_build_30day_dataset.py",
+      "bytes": 7630,
+      "sha256": "762071aa5a5a95f0899fa6ee302be93e1502485c3908576fb5a284df480c0ada",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "d905d5797e802f1c1b515469dcd13dc2b334da9c"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/quantitative_prep/06_verify_dataset.py",
+      "origin": "git:aaditya/fusion-evaluation:processing/quantitative_prep/06_verify_dataset.py",
+      "bytes": 6696,
+      "sha256": "dadccbd284c4cadf519dd560bb7127a1d04581d8a58fe1609e1dd45323a9610b",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c39a86e62105fb62c7db56677d8e5e7f90e4c392"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/processing/quantitative_prep/README.md",
+      "origin": "git:aaditya/fusion-evaluation:processing/quantitative_prep/README.md",
+      "bytes": 9264,
+      "sha256": "146c3f4e87f9649ff425772c65ad60c5ed4591888b4b97c6c3177cf5d3c60598",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "3f6135560672c8123c2e59e39c019857e52e56c7"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/requirements-price-only.txt",
+      "origin": "git:aaditya/fusion-evaluation:requirements-price-only.txt",
+      "bytes": 70,
+      "sha256": "a43e417f076320b36d4c35bb9a6b751232970900a8575347fbd1120a27768a10",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "fa7c1eab14a47752ed9fe923c6d9aa47798d1568"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/requirements.txt",
+      "origin": "git:aaditya/fusion-evaluation:requirements.txt",
+      "bytes": 20,
+      "sha256": "3fec76540e14f41333fbab069bdacc4165cc43fd115f571afd963e25a7e4efad",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "c349bf0773972d0f5148a88e2644c490e3e70fa5"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/README.md",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/README.md",
+      "bytes": 1882,
+      "sha256": "f456b6d2921b6c3f30218eeda4386936b20e0007f1c47b02ac4ebbb281aee902",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "df7af51a04d3ceba5b23c8239d895c36a117482a"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/metrics_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/metrics_2021.csv",
+      "bytes": 564,
+      "sha256": "33665e4b6a331f4f42cd22afd9f8d6c8dc1bb0bc3265be6c48fa4829f17c9db4",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "928be97ea892a1f3e263cff3a085108c6196e699"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/metrics_2021.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/metrics_2021.json",
+      "bytes": 1532,
+      "sha256": "c476b849760665d6a6a6bae8f401474a6bcfd104f55012ce2f42d5115737470b",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "af1bcbf346e886d46187827dadd60c3b4dff5847"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/predictions_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/predictions_2021.csv",
+      "bytes": 3720479,
+      "sha256": "61ae0bf602f064fe358f5ea2ed4a5d0417688bc1584b172a0f2eb5e436e90194",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "fdad8be663216ae805d0902cf6be3f364eea8910"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/run_manifest.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/run_manifest.json",
+      "bytes": 8578,
+      "sha256": "ccd6f5a98fbd228d1e8b037287edcb37f07eaa5f5a64ded943b856dae64ecfc3",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "91f0a3515bb745fb6b171f271a7551d5903590dc"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only/dev_2020_2021_seed42/training_history.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only/dev_2020_2021_seed42/training_history.json",
+      "bytes": 3837,
+      "sha256": "7f6a6a9d2ccf52f59b21ab467720d020316da6eb385529611045f525fe41f433",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "0f52a2d678e68ce8889ef1a5db750d61d136c15b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_current/README.md",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_current/README.md",
+      "bytes": 6568,
+      "sha256": "ab37af36c4f89886eb3c1002568a1e3f12acc1a972bdac12116b7502b8bcda9a",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "b45503e181659aa0c0d395712d0c16cf7a284e83"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/README.md",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/README.md",
+      "bytes": 3770,
+      "sha256": "56fcec42d321f7c910874e9bec7c9778e1010f9a399005b70d96a1a9d1b315e2",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "b8402e132d13a560c1f02afe9421460f9518377b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/build_manifest.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/build_manifest.json",
+      "bytes": 1643,
+      "sha256": "f36b15dbde82f0d4dce14370ffbc98ae2bf7695dcd2c491434df31eb6d912db8",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "8223dff050ec77ab43b37c70dc8648f0d7536f40"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/by_company_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/by_company_2021.csv",
+      "bytes": 35625,
+      "sha256": "9ac9fe6e83b9a5b20741e6a4c04f24451ece4e5dc7add233b86cc2a817c4ca23",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "0b2f0a82e3d4dce2257b6aeac187baae9013e77b"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/data_audit.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/data_audit.json",
+      "bytes": 13104,
+      "sha256": "b91cff090c739430b1fd617074e4f55b0a4f48b1a8f8eff18a5b8c99bce0fdaf",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "0b27acadeba6ff17970104201f416e83ccbbf027"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/evaluation_2021.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/evaluation_2021.json",
+      "bytes": 13737,
+      "sha256": "548181c29fd08e7a80257f9cad6020acd422e06e2873b0848bf22a2bc9c50692",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "dcdcf98a66267a4c07f4ab31b60b98c61570ba2d"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/lstm/metrics_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/lstm/metrics_2021.csv",
+      "bytes": 529,
+      "sha256": "ab8d9a9ebd962208db372018540ee171c32e76b82a6ac1a75994638e5966f278",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "6422f7c06a60905aa6dc2ae97595d7b515a7e89d"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/lstm/predictions_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/lstm/predictions_2021.csv",
+      "bytes": 2536871,
+      "sha256": "a947abe370a996b53d2d3258ac848ebf495104bca75438d304ed3175d628ab2d",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "b8fbcdfe84511272aabd90ba105d9251c60c3188"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/lstm/run_manifest.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/lstm/run_manifest.json",
+      "bytes": 7985,
+      "sha256": "b190b9fefac1fee2cde44e8c2cc426baa95de47d1e43c509f348bf1e5f9e6c0e",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "99ea8286f41d9bed9a603d9bcc3c82d475c3948f"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/monthly_ranking_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/monthly_ranking_2021.csv",
+      "bytes": 4525,
+      "sha256": "2b304903dedb9b807298743153bc28baaa2edcc396e038253f0cedbe9e4bb163",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "84434d4591adf1b66a81b24e76893c31718fad53"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/prototype_audit.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/prototype_audit.json",
+      "bytes": 238,
+      "sha256": "1edb1b9e69bf9bbf19c70cce8c0984febf6f2c1c509162e588a4b646de532bdf",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "95ea110759bad357e3bcbddc48d30756c28c343d"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/source_manifest.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/source_manifest.json",
+      "bytes": 1589,
+      "sha256": "62f586f1207a3e4600d868c8322c1ce995ca53ee59c2889afe9dc53e91ae49ef",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "70dffe18ca64adf3dbdc08f4bf2ec90c5719edc4"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/tabular/metrics_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/tabular/metrics_2021.csv",
+      "bytes": 576,
+      "sha256": "2746f841abf9c8e75ad9957910d819bd84117d35b756240c365b3d2b7cd12a7a",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "3ae58bb4499d39c6faad26f58a3528af3a5e31af"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/tabular/predictions_2021.csv",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/tabular/predictions_2021.csv",
+      "bytes": 2609076,
+      "sha256": "504915949d7cf6a446d49347f571ea8ab8127e8b80dd620bbf8d0c122da52688",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "ab1edc25fd5d209837dc58a4590fe7f1d7ebebeb"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/tabular/rolling_trials.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/tabular/rolling_trials.json",
+      "bytes": 8677,
+      "sha256": "5c28f08c9b80ef4585ad09fe7d471897cee9fbf46903ea0b91ede9930f6b2d47",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "20b400d091e28f270ce037d39dbd96b9f9770d9e"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__fusion-evaluation/results/price_only_v2/tabular/run_manifest.json",
+      "origin": "git:aaditya/fusion-evaluation:results/price_only_v2/tabular/run_manifest.json",
+      "bytes": 3358,
+      "sha256": "0e741a5ef19d6292549e33075f7c6f413b730669d7cdd007f3fb41615787d06e",
+      "commit": "0dcfef5850e48626e43c3a2a5688ea6e6d9340f2",
+      "git_blob": "30d8a9d212cfa84522b056f46296e83f9a953755"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__news-gap-backfill/To Do/04_TEAM_BRANCH_HANDOFF.md",
+      "origin": "git:aaditya/news-gap-backfill:To Do/04_TEAM_BRANCH_HANDOFF.md",
+      "bytes": 2962,
+      "sha256": "f825c2de27c02bb2437b6c83d112b5286a22effe022a9a54e0a16a4a2ddbe584",
+      "commit": "921ae7b30c01f6f7205eae2b151bf662f6f566c6",
+      "git_blob": "3458e3bf2a0fc07544c6c59c0eb4dd1ac56b052e"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__news-gap-backfill/fusion/README.md",
+      "origin": "git:aaditya/news-gap-backfill:fusion/README.md",
+      "bytes": 7068,
+      "sha256": "e0c8eb2527881097b37cdb528c4471534ea6d9097f590caf2967049748fd4110",
+      "commit": "921ae7b30c01f6f7205eae2b151bf662f6f566c6",
+      "git_blob": "01b664daf9dea37bc2a22a60edb9d04a305f39a6"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__news-gap-backfill/fusion/run.py",
+      "origin": "git:aaditya/news-gap-backfill:fusion/run.py",
+      "bytes": 5711,
+      "sha256": "635a8f6b3b3036336a1b6f6644f54101ad121bffb93fddfa5e53a9ba82b9ed9b",
+      "commit": "921ae7b30c01f6f7205eae2b151bf662f6f566c6",
+      "git_blob": "a20864e473604336a02e3f190e58b11900575fda"
+    },
+    {
+      "path": "archive/historical_branches/aaditya__price-refinement/README.md",
+      "origin": "git:aaditya/price-refinement:README.md",
+      "bytes": 4536,
+      "sha256": "512eb45a22e101f4b78c00fb25b8d151dbabcdc6d0bb335df8804a4c2fe0897c",
+      "commit": "f6e561391083a5ed6bef6268cad90a760d0830e4",
+      "git_blob": "a1c750ab8c6b7a3dd59f3c4eba7f581e8e90c011"
+    },
+    {
+      "path": "archive/historical_branches/integration__current-50-price-news/README.md",
+      "origin": "git:integration/current-50-price-news:README.md",
+      "bytes": 4345,
+      "sha256": "9e8ef19a20199a7169d7a93cc1ff5f1b6493bd1f6908f2ff9852754d37c425e8",
+      "commit": "8af1ffcdbedf0b16b03320f11a2f8592f4708d2f",
+      "git_blob": "20907e5cd1f6876d4dc8e5e00f681545f91e3145"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/.gitattributes",
+      "origin": "git:price-only-v2-data-and-validation:.gitattributes",
+      "bytes": 74,
+      "sha256": "69ce2994a7fde6eb988d5e1ce3bc1d596be2414c2aaac7765c02a665bdcd08f2",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "9d55faeaed84801e592d6dcb26a26bd667df976d"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/.gitignore",
+      "origin": "git:price-only-v2-data-and-validation:.gitignore",
+      "bytes": 302,
+      "sha256": "6552e90395a73323364ed390a8e9712174397c3c257cc4c11093a23a2a1e075a",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "a2b667be7709f68e724411de6df63f896986007e"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/README.md",
+      "origin": "git:price-only-v2-data-and-validation:README.md",
+      "bytes": 3668,
+      "sha256": "6b13d229c1f91fe7eb56ff927df85c0f593ff58b31e771f66742e68199e53f1d",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "33ac3a37a7bf681ba480a9ab8117d7d2d6b3815d"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/To Do/02_CURRENT_NEWS_COVERAGE.md",
+      "origin": "git:price-only-v2-data-and-validation:To Do/02_CURRENT_NEWS_COVERAGE.md",
+      "bytes": 3017,
+      "sha256": "e5a612adc4694e178925bfb84e3d266e3b050a651b381c93e262f83b96035a66",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "0fbc83d2eca65c73259ba4d36470678308b3fda9"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/price_only/README.md",
+      "origin": "git:price-only-v2-data-and-validation:price_only/README.md",
+      "bytes": 3821,
+      "sha256": "da8d40e6e50ed12f0ec72b00d386f4cac709bf53cdc970cf6e4f6d80aca572f1",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "52035590452f876b91ea783880d1af8b79f6f924"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/price_only_v2/audit_news_coverage.py",
+      "origin": "git:price-only-v2-data-and-validation:price_only_v2/audit_news_coverage.py",
+      "bytes": 4317,
+      "sha256": "734c415954f5ede06e7c5365736401a35a1fed790d5ccb685a2888ec18fae057",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "6413fa8660987fe70ec0a712e9a9d448b5bcfdc8"
+    },
+    {
+      "path": "archive/historical_branches/price-only-v2-data-and-validation/results/price_only_current/news_coverage_audit.json",
+      "origin": "git:price-only-v2-data-and-validation:results/price_only_current/news_coverage_audit.json",
+      "bytes": 1546,
+      "sha256": "c90ecf1cec524abe8d63658c3b2fdc6f443c7f87b2a21b724df6e83e2ad427e6",
+      "commit": "e02de8c2138b1f4c0fd658906e1b25c2deceae06",
+      "git_blob": "d82582054c0e79cd2565cfb40b2dad3b0461aa02"
+    },
+    {
+      "path": "archive/historical_branches/price-only-first-models/.gitignore",
+      "origin": "git:price-only-first-models:.gitignore",
+      "bytes": 290,
+      "sha256": "df7ecb5bba736b8eea3eb08e7b37218da6042f6bffad71f4308b5df1487f6c33",
+      "commit": "2f07a0770fbe5bd1037e874e533265ace8fe694c",
+      "git_blob": "ca78c6d5550ce61cee9afefd7803d651c5372ff5"
+    },
+    {
+      "path": "archive/historical_branches/price-only-first-models/DATA_AUDIT.md",
+      "origin": "git:price-only-first-models:DATA_AUDIT.md",
+      "bytes": 3946,
+      "sha256": "8848a81d55e4dcbf8e10b956622ff92c8400d6443819ed1ac39f32f0cf548043",
+      "commit": "2f07a0770fbe5bd1037e874e533265ace8fe694c",
+      "git_blob": "8ee3a941a7d6260ce965f434ead40adb753bc2e4"
+    },
+    {
+      "path": "archive/historical_branches/price-only-first-models/PROJECT_RULES.md",
+      "origin": "git:price-only-first-models:PROJECT_RULES.md",
+      "bytes": 3789,
+      "sha256": "6451dc4353e8815af9a79d2d0077940737dbac31bfcb1bdaef0516c9f5bdbaa9",
+      "commit": "2f07a0770fbe5bd1037e874e533265ace8fe694c",
+      "git_blob": "48dcf7c7ea9305d8d11a3462b0bc612814f199fb"
+    },
+    {
+      "path": "archive/historical_branches/price-only-first-models/README.md",
+      "origin": "git:price-only-first-models:README.md",
+      "bytes": 2792,
+      "sha256": "00cfeb743543bad2abecfb79ee695d61630c7c5f5fbd013528dd9d55ddd1cacc",
+      "commit": "2f07a0770fbe5bd1037e874e533265ace8fe694c",
+      "git_blob": "aa5355a07b2d9b6165be4d1446b91cd281986f5b"
+    },
+    {
+      "path": "archive/historical_branches/price-only-first-models/To Do/01_INITIAL_DATASET_PREPARATION.md",
+      "origin": "git:price-only-first-models:To Do/01_INITIAL_DATASET_PREPARATION.md",
+      "bytes": 9493,
+      "sha256": "891c05619650215a436a5587117f4b745bbfd39e4bf42671f33fd52722cdf351",
+      "commit": "2f07a0770fbe5bd1037e874e533265ace8fe694c",
+      "git_blob": "3a38c453e7f1db35185ff661e0f4f6f20e690dae"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/build_proposal.py",
+      "origin": "local-work:build_proposal.py",
+      "bytes": 16804,
+      "sha256": "302fc8570bf0709d7913c70a7a61fb2aad1707d1c14d77980456b97a2d8abef9"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/build_proposal_v2.py",
+      "origin": "local-work:build_proposal_v2.py",
+      "bytes": 30496,
+      "sha256": "010118f5d4b4ddcf8eb37024d8105bf0ecba92152a088e02b51eb4e9994c88d4"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/final_dataset_quick_audit.py",
+      "origin": "local-work:final_dataset_quick_audit.py",
+      "bytes": 3069,
+      "sha256": "d327e554f77a9bd18ce8648c791faf3162a0822f476febb2e320cf23355c1319"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/make_rule_sheet_pdf.py",
+      "origin": "local-work:make_rule_sheet_pdf.py",
+      "bytes": 1984,
+      "sha256": "a9b42444a14f8338a7549ef4fc69732dce9e3d5f980bac6b95df363625ba1e9d"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/model_flow.png",
+      "origin": "local-work:model_flow.png",
+      "bytes": 70478,
+      "sha256": "fde5a0d674f4f70383b9d383a1e1e846bcfb24ed74695ce662842e8072e5cbb6"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/proposal.pdf",
+      "origin": "local-work:proposal.pdf",
+      "bytes": 163391,
+      "sha256": "d60205c2010ac59864d6f40db43331b36fa7d9a22cd3d14398c37d9adfe2b233"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/proposal_plain_language.pdf",
+      "origin": "local-work:proposal_plain_language.pdf",
+      "bytes": 326231,
+      "sha256": "7a287edb6778f12564a9dbbc8e141d804072d31ad6e9a2c6d1e8583985daeb7a"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/proposal_v2.pdf",
+      "origin": "local-work:proposal_v2.pdf",
+      "bytes": 332070,
+      "sha256": "a5c4c68b5dc54430ae9b1c602b33da60026d3252182315456eba7eba1f0f535c"
+    },
+    {
+      "path": "archive/proposals_and_initial_audit/rewrite_plain_language.py",
+      "origin": "local-work:rewrite_plain_language.py",
+      "bytes": 21190,
+      "sha256": "62ed5e0f493b32b285077de2516b38cd723399c9eca7e8c14cd15b61695afc57"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/audit_external.py",
+      "origin": "initial-audit:audit_external.py",
+      "bytes": 1839,
+      "sha256": "f80e78fd1cfe3b69351bc6648111f63526858b0f84ca730ba6e2476557cccee2"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/audit_nasdaq_years.py",
+      "origin": "initial-audit:audit_nasdaq_years.py",
+      "bytes": 2010,
+      "sha256": "6129452e33c74ff33818caf7718d63aa624e2bad3d5d61fc34f30dd87240a99b"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/audit_news_ranges.py",
+      "origin": "initial-audit:audit_news_ranges.py",
+      "bytes": 4976,
+      "sha256": "415665e3fc6c5729a361d7c3486f0a80bf67a1a287a8d643b8d3652d774893dc"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/audit_prices.py",
+      "origin": "initial-audit:audit_prices.py",
+      "bytes": 2708,
+      "sha256": "66b9339f55104c655c59f9ebaecc5ebce1c22dbe4cc4b2aa162e32a7576fe83d"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/candidate_coverage.csv",
+      "origin": "initial-audit:candidate_coverage.csv",
+      "bytes": 5676,
+      "sha256": "e4e3bfe3827bc1a3d7b9936081aca4c7cbf9b2398eb81505da6a88959808f784"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/check_news_dates.py",
+      "origin": "initial-audit:check_news_dates.py",
+      "bytes": 1518,
+      "sha256": "cc498693b6555675bd033dad2ad55539dcd525e6db5c26d124ee118598424794"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/check_sample_relevance.py",
+      "origin": "initial-audit:check_sample_relevance.py",
+      "bytes": 888,
+      "sha256": "cd82b3e95051fa3fbad8a22a42bb8b3ec4c2e32dfaea5510655e0db0a42f7375"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/external_audit.json",
+      "origin": "initial-audit:external_audit.json",
+      "bytes": 2052558,
+      "sha256": "7d2d09e3a204c478c970e8928a991cef70a3080d00c055b5d8960d500d5f4d7e"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/external_spots.py",
+      "origin": "initial-audit:external_spots.py",
+      "bytes": 792,
+      "sha256": "b015f6957c4c164af6dff4799aa53629b103ca9afacc6a31e7441032adbf13ef"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/inspect_ranges.py",
+      "origin": "initial-audit:inspect_ranges.py",
+      "bytes": 1223,
+      "sha256": "cbb08671922b74bf678062b7c79c6f58d93b8af478d846e31eba4197b2e8d620"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/make_sample.py",
+      "origin": "initial-audit:make_sample.py",
+      "bytes": 3503,
+      "sha256": "a2933e5bc2f324e008d755743bdee9d8cf7fb5b1ad27f8181bc39d8a24f53f17"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/merge_coverage.py",
+      "origin": "initial-audit:merge_coverage.py",
+      "bytes": 2039,
+      "sha256": "652f10ae90bf431cf909610608ba5bd66e8cb29f56b8a45f70f24baccdc91a49"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/news_audit.json",
+      "origin": "initial-audit:news_audit.json",
+      "bytes": 56122,
+      "sha256": "a7dc222f2aafc9a54e1877859c8a88447eb588e124bb64d0637877ea52eae735"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/price_audit.json",
+      "origin": "initial-audit:price_audit.json",
+      "bytes": 48536,
+      "sha256": "979fc938738c25af86f301d5ebcfc50145adaac1ebd5581121f7220af8be9fa1"
+    },
+    {
+      "path": "archive/initial_fnspid_audit/select_companies.py",
+      "origin": "initial-audit:select_companies.py",
+      "bytes": 3071,
+      "sha256": "ecae2ad45fda1697fd800bd997639394143de2197ab68af0738f2ff77a9ec7ed"
+    },
+    {
+      "path": "archive/news_backfill/build_tracker.mjs",
+      "origin": "local-backfill:build_tracker.mjs",
+      "bytes": 5151,
+      "sha256": "d52daf2430d5601ab897cda6dacc31bfc93638fe975fe68454dfb17ad9be80c8"
+    },
+    {
+      "path": "archive/news_backfill/download.py",
+      "origin": "local-backfill:download.py",
+      "bytes": 764,
+      "sha256": "51ad62dc7efd9d7bb5cd9954b788b944c572f2305e7313df5421cb2bbb14401b"
+    },
+    {
+      "path": "archive/news_backfill/issuer_archives.py",
+      "origin": "local-backfill:issuer_archives.py",
+      "bytes": 2288,
+      "sha256": "11714a2743f129bb0b6f79b607c68e5e281405d4a0a5b5e4887257c66a303a6b"
+    },
+    {
+      "path": "archive/news_backfill/linde_download.py",
+      "origin": "local-backfill:linde_download.py",
+      "bytes": 1123,
+      "sha256": "1d2c741726199f9c362ff44268394e17e42d40c0afb830a5d32b8b6f9024f04c"
+    },
+    {
+      "path": "archive/news_backfill/linde_press_releases.csv",
+      "origin": "local-backfill:linde_press_releases.csv",
+      "bytes": 32735,
+      "sha256": "e87c82e622c562d2b74ea93a5ed1d09293079a6f774676ece617f6f3b980d640"
+    },
+    {
+      "path": "archive/news_backfill/palantir_media.csv",
+      "origin": "local-backfill:palantir_media.csv",
+      "bytes": 5332,
+      "sha256": "e42ddedfe325ddb4274894b7b0693f0936dd4fff7531bbce716bab0e5c002e5b"
+    },
+    {
+      "path": "archive/news_backfill/rtx_press_releases.csv",
+      "origin": "local-backfill:rtx_press_releases.csv",
+      "bytes": 71306,
+      "sha256": "b0496e652a61a502e9e2a04b4136866513f368857e1370f08ab2b7b4ed01f7d8"
+    },
+    {
+      "path": "archive/news_backfill/summary_preview.png",
+      "origin": "local-backfill:summary_preview.png",
+      "bytes": 45623,
+      "sha256": "1a62bd360b1a3b229628189c5b08e5c2a5ae877df83445d66b6da1f4ca008f8a"
+    },
+    {
+      "path": "archive/news_backfill/tracker_preview.png",
+      "origin": "local-backfill:tracker_preview.png",
+      "bytes": 55461,
+      "sha256": "d8a0db5f04b03dbd33692a78fb953781e3ac74264aea0aaaf2b61c97ed7833bb"
+    },
+    {
+      "path": "archive/news_backfill/workbook_data.json",
+      "origin": "local-backfill:workbook_data.json",
+      "bytes": 664432,
+      "sha256": "a4aa5772e17770f960c34740457ecc1be027f9cda7b66b891d8328b423fcb85f"
+    },
+    {
+      "path": "archive/news_backfill/yahoo_targeted_metadata.csv",
+      "origin": "local-backfill:yahoo_targeted_metadata.csv",
+      "bytes": 94029,
+      "sha256": "2eddf366922ffb9d38d61fba7976bd9e1a83a96bec19f175008b4db2ddedbab5"
+    },
+    {
+      "path": "archive/news_backfill/output/company_day_supplement.csv",
+      "origin": "local-backfill-output:company_day_supplement.csv",
+      "bytes": 1669294,
+      "sha256": "23a8d6d27e38d2533785f0aae9e853a5f9c62da46c61acf01cd0ee5f8f129fe4"
+    },
+    {
+      "path": "archive/news_backfill/output/missing_ticker_months_updated.csv",
+      "origin": "local-backfill-output:missing_ticker_months_updated.csv",
+      "bytes": 60970,
+      "sha256": "3ade65b762e423cea98fac58047c818d90acaf78c096993471244ab930bebd04"
+    },
+    {
+      "path": "archive/news_backfill/output/review_sample.csv",
+      "origin": "local-backfill-output:review_sample.csv",
+      "bytes": 13077,
+      "sha256": "7720bc49991562d18f15bc46accd3b5e5e983de8237528e90dfdcd4ba55f6099"
+    },
+    {
+      "path": "archive/news_backfill/output/supplemental_articles.csv",
+      "origin": "local-backfill-output:supplemental_articles.csv",
+      "bytes": 15415672,
+      "sha256": "5754898516586619ca120259df4b7cd1a7110e1044b6ac52c83dd15a768f77cf"
+    },
+    {
+      "path": "archive/news_backfill/output/supplemental_article_company_links.csv",
+      "origin": "local-backfill-output:supplemental_article_company_links.csv",
+      "bytes": 456136,
+      "sha256": "94b47b438c31e4d41e373f65057e52a8384d824c9bd2f1826721c30cf24f21df"
+    },
+    {
+      "path": "archive/research_utilities/check_price_study.py",
+      "origin": "local-research:check_price_study.py",
+      "bytes": 1874,
+      "sha256": "737cb5db8e336cac86b83ec430dfd604f237c8c9269669a6f93950b12892824a"
+    },
+    {
+      "path": "archive/research_utilities/download_price_study_early.py",
+      "origin": "local-research:download_price_study_early.py",
+      "bytes": 767,
+      "sha256": "7513d13fd63e7a0d0a9381d7b79394cd3e36d0f9f3ae6fdfb8188f8598406254"
+    },
+    {
+      "path": "archive/research_utilities/experiment.patch",
+      "origin": "local-research:experiment.patch",
+      "bytes": 3586,
+      "sha256": "44c12d549c55d9d9cf4ffebe85db34a740cd6f1c43d2dbff06a25b5c6632801e"
+    },
+    {
+      "path": "archive/research_utilities/sp500_membership_revision.txt",
+      "origin": "local-research:sp500_membership_revision.txt",
+      "bytes": 42,
+      "sha256": "a589b3196345b1cb6521655e12f863d9c2c330a1cda66495cac29186397fee4f"
+    },
+    {
+      "path": "artifacts/historical_models/price_refinement/candidate_2021.joblib",
+      "origin": "local-model:models/price_refinement/candidate_2021.joblib",
+      "bytes": 2025,
+      "sha256": "45a886fe18fa8283f9cae8f251ecca9491007cae41bc2628ce385e726ff14f62"
+    },
+    {
+      "path": "artifacts/historical_models/price_refinement/candidate_comparison_2021.csv",
+      "origin": "local-model:models/price_refinement/candidate_comparison_2021.csv",
+      "bytes": 11892003,
+      "sha256": "6dd3000bab978636ef5379419cc813a9b70ec43c07a84737adcdf26fb994a222"
+    },
+    {
+      "path": "artifacts/historical_models/price_study/candidate_2020.joblib",
+      "origin": "local-model:models/price_study/candidate_2020.joblib",
+      "bytes": 2574,
+      "sha256": "05e830b5d3c2b39598ab4c761d2f0946c90516fb7f1d6d8f94adc488c1c24025"
+    },
+    {
+      "path": "artifacts/historical_models/price_study/candidate_2021.joblib",
+      "origin": "local-model:models/price_study/candidate_2021.joblib",
+      "bytes": 2213,
+      "sha256": "f2efa8a81efbd385adf15973a7d690677fc82e9d014c7c4d1363ce9249dd5de5"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlcv_seed123.pt",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlcv_seed123.pt",
+      "bytes": 18727,
+      "sha256": "22b85d46be6616241e3ae5ec3745c995d54e783aae92160e9402032b90e19160"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlcv_seed123_standardizer.npz",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlcv_seed123_standardizer.npz",
+      "bytes": 580,
+      "sha256": "ce035e7a4db18d8ce2116b846a5b5e973b12e089ad3b0ac359b5e784be55104d"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlcv_seed42.pt",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlcv_seed42.pt",
+      "bytes": 18713,
+      "sha256": "73e9d609dc36566c328513c29b13bbda6c76cc59d89d4825e84ae3fb0cf5f5c3"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlcv_seed42_standardizer.npz",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlcv_seed42_standardizer.npz",
+      "bytes": 580,
+      "sha256": "ce035e7a4db18d8ce2116b846a5b5e973b12e089ad3b0ac359b5e784be55104d"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlc_seed123.pt",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlc_seed123.pt",
+      "bytes": 17945,
+      "sha256": "2341d4cd38247c0b368a426bb2708db15fb939f6b066a2e17f92e8026ba5377d"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlc_seed123_standardizer.npz",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlc_seed123_standardizer.npz",
+      "bytes": 564,
+      "sha256": "46950c46db874cfefa8f9fb8b26065796e1b21d9476b29a952a5aadb5e205592"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlc_seed42.pt",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlc_seed42.pt",
+      "bytes": 17931,
+      "sha256": "75574ac791701dc1cb132fbce255ec9d89784818864aafbf02bcc36d1b2c6e08"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/lstm/lstm_ohlc_seed42_standardizer.npz",
+      "origin": "local-model:models/price_only_v2/lstm/lstm_ohlc_seed42_standardizer.npz",
+      "bytes": 564,
+      "sha256": "46950c46db874cfefa8f9fb8b26065796e1b21d9476b29a952a5aadb5e205592"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/tabular/ridge.joblib",
+      "origin": "local-model:models/price_only_v2/tabular/ridge.joblib",
+      "bytes": 1769,
+      "sha256": "51f335f51fe3bf9083d487569b1a50d6d9ec0c13cd0ef6b9104acc160dd6d217"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/tabular/xgboost_seed123.json",
+      "origin": "local-model:models/price_only_v2/tabular/xgboost_seed123.json",
+      "bytes": 52895,
+      "sha256": "a8936db63623556f30a7659ddfc0aec8ed1039c5433ad2189932517a8a836e73"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_v2/tabular/xgboost_seed42.json",
+      "origin": "local-model:models/price_only_v2/tabular/xgboost_seed42.json",
+      "bytes": 52852,
+      "sha256": "f19d084258cf9453f12abb5389e7eb6bcd755a78170611998250290e104b4dc5"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlcv_seed123.pt",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlcv_seed123.pt",
+      "bytes": 18727,
+      "sha256": "3160142ecf72e9f3355a6718a4afd3265b15ceadae00add40c8266cf4374515a"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlcv_seed123_standardizer.npz",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlcv_seed123_standardizer.npz",
+      "bytes": 580,
+      "sha256": "d9eec4b68a9b97a5e43e4099b0777c0427b682447da69a8fb1027a8d808f79a6"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlcv_seed42.pt",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlcv_seed42.pt",
+      "bytes": 18713,
+      "sha256": "1c4e160463879564810aeaeead2f67df9b1b35c2ac8b39dd3f68d7e96b159cfe"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlcv_seed42_standardizer.npz",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlcv_seed42_standardizer.npz",
+      "bytes": 580,
+      "sha256": "d9eec4b68a9b97a5e43e4099b0777c0427b682447da69a8fb1027a8d808f79a6"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlc_seed123.pt",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlc_seed123.pt",
+      "bytes": 17945,
+      "sha256": "a355ec0a63fef4bdc4d787387da0f6fe2a6f15eb98f4dac61bb8079d3aab33c5"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlc_seed123_standardizer.npz",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlc_seed123_standardizer.npz",
+      "bytes": 564,
+      "sha256": "e4def1fdeac724d3012d68a7724d00d5edbc75b9fc1979899947079d37a085f0"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlc_seed42.pt",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlc_seed42.pt",
+      "bytes": 17931,
+      "sha256": "42eadcb13269037551426244dd92668d3caa4a8374f917e5598af21a79c53507"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/lstm/lstm_ohlc_seed42_standardizer.npz",
+      "origin": "local-model:models/price_only_current/lstm/lstm_ohlc_seed42_standardizer.npz",
+      "bytes": 564,
+      "sha256": "e4def1fdeac724d3012d68a7724d00d5edbc75b9fc1979899947079d37a085f0"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/tabular/ridge.joblib",
+      "origin": "local-model:models/price_only_current/tabular/ridge.joblib",
+      "bytes": 1769,
+      "sha256": "7e6a3881238e6667f9d2584ab76d65392f30399b77a79e57a842ce13f96b45c9"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/tabular/xgboost_seed123.json",
+      "origin": "local-model:models/price_only_current/tabular/xgboost_seed123.json",
+      "bytes": 45362,
+      "sha256": "2c8596a25df787bd4bdf7361820f80db55196989d081169a77efce1078c89ea7"
+    },
+    {
+      "path": "artifacts/historical_models/price_only_current/tabular/xgboost_seed42.json",
+      "origin": "local-model:models/price_only_current/tabular/xgboost_seed42.json",
+      "bytes": 45721,
+      "sha256": "7f3a3e5ee7eae97eaf5da1c8a1668459927d224633489ac78e0bc110ff72dbbd"
+    },
+    {
+      "path": "artifacts/historical_models/price_only/dev_2020_2021_seed42/lstm_ohlc.pt",
+      "origin": "local-model:models/price_only/dev_2020_2021_seed42/lstm_ohlc.pt",
+      "bytes": 25065,
+      "sha256": "4826f1549bb5f32e43717d2d4fbb195f437cf424e591bdb96d1a6722e4adb191"
+    },
+    {
+      "path": "artifacts/historical_models/price_only/dev_2020_2021_seed42/lstm_ohlcv.pt",
+      "origin": "local-model:models/price_only/dev_2020_2021_seed42/lstm_ohlcv.pt",
+      "bytes": 25591,
+      "sha256": "76fdb3edb853eccd7c73defdbbb79db1d95cd01e2faa1f18b2c3c06568b0783d"
+    },
+    {
+      "path": "artifacts/historical_models/price_only/dev_2020_2021_seed42/lstm_ohlcv_standardizer.npz",
+      "origin": "local-model:models/price_only/dev_2020_2021_seed42/lstm_ohlcv_standardizer.npz",
+      "bytes": 540,
+      "sha256": "952952c89e85db9be773b8fff5986f625e74c6c2cad45156adfd163c48942e3b"
+    },
+    {
+      "path": "artifacts/historical_models/price_only/dev_2020_2021_seed42/lstm_ohlc_standardizer.npz",
+      "origin": "local-model:models/price_only/dev_2020_2021_seed42/lstm_ohlc_standardizer.npz",
+      "bytes": 532,
+      "sha256": "e35e6d45b0e26f1f7a4168c3fba2fbce72d8b7f893ab4dd1695f7ba32c22560d"
+    },
+    {
+      "path": "artifacts/historical_models/price_only/dev_2020_2021_seed42/xgboost.json",
+      "origin": "local-model:models/price_only/dev_2020_2021_seed42/xgboost.json",
+      "bytes": 68732,
+      "sha256": "bd0e8201d86ab9e4d8a280389d967b56b9e794bea108ee86c91f88af76860bf5"
+    }
+  ]
+}
