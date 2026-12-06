@@ -1,0 +1,610 @@
+{
+  "configs": [
+    {
+      "name": "momentum63__rolling_news_context21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__rolling_news_context21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__rolling_news_context21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__rolling_news_direct21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__rolling_news_direct21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__rolling_news_direct21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__semantic_context_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__semantic_context_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__semantic_context_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__semantic_direct_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__semantic_direct_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__semantic_direct_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__sentiment_context_h21_a100__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__sentiment_context_h21_a100__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__sentiment_context_h21_a100__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__tfidf_direct_h21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum63__tfidf_direct_h21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum63__tfidf_direct_h21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum63",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum63__learned_gate",
+      "kind": "learned_weight",
+      "price_base": "momentum63",
+      "news_base": "semantic_context_h21_a1000",
+      "weights_by_year": "{\"2020\": 0.1, \"2021\": 0.3, \"2022\": 0.3, \"2023\": 0.3}"
+    },
+    {
+      "name": "momentum63__semantic_residual25",
+      "kind": "residual",
+      "price_base": "momentum63",
+      "news_base": "semantic_context",
+      "correction": 0.25,
+      "alpha": 10000
+    },
+    {
+      "name": "momentum63__semantic_residual50",
+      "kind": "residual",
+      "price_base": "momentum63",
+      "news_base": "semantic_context",
+      "correction": 0.5,
+      "alpha": 10000
+    },
+    {
+      "name": "momentum126__rolling_news_context21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__rolling_news_context21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__rolling_news_context21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__rolling_news_direct21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__rolling_news_direct21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__rolling_news_direct21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__semantic_context_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__semantic_context_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__semantic_context_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__semantic_direct_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__semantic_direct_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__semantic_direct_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__sentiment_context_h21_a100__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__sentiment_context_h21_a100__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__sentiment_context_h21_a100__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__tfidf_direct_h21__news5",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "momentum126__tfidf_direct_h21__news15",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "momentum126__tfidf_direct_h21__news30",
+      "kind": "fixed_rank",
+      "price_base": "momentum126",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "momentum126__learned_gate",
+      "kind": "learned_weight",
+      "price_base": "momentum126",
+      "news_base": "semantic_context_h21_a1000",
+      "weights_by_year": "{\"2020\": 0.1, \"2021\": 0.3, \"2022\": 0.3, \"2023\": 0.3}"
+    },
+    {
+      "name": "momentum126__semantic_residual25",
+      "kind": "residual",
+      "price_base": "momentum126",
+      "news_base": "semantic_context",
+      "correction": 0.25,
+      "alpha": 10000
+    },
+    {
+      "name": "momentum126__semantic_residual50",
+      "kind": "residual",
+      "price_base": "momentum126",
+      "news_base": "semantic_context",
+      "correction": 0.5,
+      "alpha": 10000
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_context21__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_context21__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_context21__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_direct21__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_direct21__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__rolling_news_direct21__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__semantic_context_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__semantic_context_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__semantic_context_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__semantic_direct_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__semantic_direct_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__semantic_direct_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__sentiment_context_h21_a100__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__sentiment_context_h21_a100__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__sentiment_context_h21_a100__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__tfidf_direct_h21__news5",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "rolling_price_rank21__tfidf_direct_h21__news15",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "rolling_price_rank21__tfidf_direct_h21__news30",
+      "kind": "fixed_rank",
+      "price_base": "rolling_price_rank21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "rolling_price_rank21__learned_gate",
+      "kind": "learned_weight",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context_h21_a1000",
+      "weights_by_year": "{\"2020\": 0.1, \"2021\": 0.3, \"2022\": 0.3, \"2023\": 0.3}"
+    },
+    {
+      "name": "rolling_price_rank21__semantic_residual25",
+      "kind": "residual",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context",
+      "correction": 0.25,
+      "alpha": 10000
+    },
+    {
+      "name": "rolling_price_rank21__semantic_residual50",
+      "kind": "residual",
+      "price_base": "rolling_price_rank21",
+      "news_base": "semantic_context",
+      "correction": 0.5,
+      "alpha": 10000
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_context21__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_context21__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_context21__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_context21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_direct21__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_direct21__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__rolling_news_direct21__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "rolling_news_direct21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__semantic_context_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__semantic_context_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__semantic_context_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__semantic_direct_h21_a1000__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__semantic_direct_h21_a1000__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__semantic_direct_h21_a1000__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_direct_h21_a1000",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__sentiment_context_h21_a100__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__sentiment_context_h21_a100__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__sentiment_context_h21_a100__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "sentiment_context_h21_a100",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__tfidf_direct_h21__news5",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.05
+    },
+    {
+      "name": "learned_ensemble21__tfidf_direct_h21__news15",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.15
+    },
+    {
+      "name": "learned_ensemble21__tfidf_direct_h21__news30",
+      "kind": "fixed_rank",
+      "price_base": "learned_ensemble21",
+      "news_base": "tfidf_direct_h21",
+      "news_weight": 0.3
+    },
+    {
+      "name": "learned_ensemble21__learned_gate",
+      "kind": "learned_weight",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context_h21_a1000",
+      "weights_by_year": "{\"2020\": 0.1, \"2021\": 0.3, \"2022\": 0.3, \"2023\": 0.3}"
+    },
+    {
+      "name": "learned_ensemble21__semantic_residual25",
+      "kind": "residual",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context",
+      "correction": 0.25,
+      "alpha": 10000
+    },
+    {
+      "name": "learned_ensemble21__semantic_residual50",
+      "kind": "residual",
+      "price_base": "learned_ensemble21",
+      "news_base": "semantic_context",
+      "correction": 0.5,
+      "alpha": 10000
+    }
+  ],
+  "news_configs_selected_on_seen_development": [
+    "rolling_news_context21",
+    "rolling_news_direct21",
+    "semantic_context_h21_a1000",
+    "semantic_direct_h21_a1000",
+    "sentiment_context_h21_a100",
+    "tfidf_direct_h21"
+  ],
+  "confirmation_outcomes_used": false,
+  "rank_scores_are_not_calibrated_returns": true
+}

@@ -1,0 +1,16 @@
+{
+  "specs": [
+    {
+      "name": "joint_ridge21",
+      "family": "ridge",
+      "horizon": 21
+    },
+    {
+      "name": "joint_xgb21",
+      "family": "xgb",
+      "horizon": 21
+    }
+  ],
+  "pca_training_only": true,
+  "confirmation_outcomes_used": false
+}

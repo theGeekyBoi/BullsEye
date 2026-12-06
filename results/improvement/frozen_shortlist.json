@@ -1,0 +1,66 @@
+{
+  "confirmation_start": "2024-05-01",
+  "confirmation_end": "2024-09-30",
+  "coverage_chosen_without_outcomes": true,
+  "selected": [
+    {
+      "role": "robust_primary",
+      "model_name": "momentum63__sentiment_context_h21_a100__news5",
+      "config": {
+        "name": "momentum63__sentiment_context_h21_a100__news5",
+        "kind": "fixed_rank",
+        "price_base": "momentum63",
+        "news_base": "sentiment_context_h21_a100",
+        "news_weight": 0.05
+      },
+      "policy": {
+        "strength": 2.0,
+        "every": 5,
+        "cap": 0.1,
+        "risk": "none",
+        "cost_bps": 10.0
+      },
+      "development_selection_score": 0.043050212020278165,
+      "seen_2022_2023_return": 0.20602711023349274
+    },
+    {
+      "role": "seen_period_champion",
+      "model_name": "momentum126__semantic_residual50",
+      "config": {
+        "name": "momentum126__semantic_residual50",
+        "kind": "residual",
+        "price_base": "momentum126",
+        "news_base": "semantic_context",
+        "correction": 0.5,
+        "alpha": 10000
+      },
+      "policy": {
+        "strength": 2.0,
+        "every": 5,
+        "cap": 0.1,
+        "risk": "none",
+        "cost_bps": 10.0
+      },
+      "development_selection_score": 0.01843266779856828,
+      "seen_2022_2023_return": 0.33514111598417706
+    }
+  ],
+  "refit_cutoff": "2024-01-01",
+  "target_horizon_sessions": 21,
+  "previous_test_is_seen_development": true,
+  "selection_methods": {
+    "robust_primary": "mean annual log excess over monthly equal weight minus half its across-year standard deviation, 2020-2023",
+    "seen_period_champion": "best 2022-2023 return among nonnegative four-year robustness scores"
+  },
+  "uncertainty": {
+    "circular_block_sessions": 21,
+    "resamples": 2000,
+    "interval_level": 0.95,
+    "multiple_search_adjusted": false
+  },
+  "manifests": {
+    "price_data_manifest.json": "5f97ad512b77e7a3a32ea41f619d1223cc8e79ef4a770a1b9670da0fb4713a1e",
+    "news_manifest.json": "c0f583d2fc4d733f27100ee197d846541276aa70aa312a594f90cf3a053f6cad",
+    "encoder_manifest.json": "e403b1882a510a70b9a548ffea7c853a9021388c5e94d9fd7bd595cfd29cb146"
+  }
+}

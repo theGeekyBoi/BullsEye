@@ -1,0 +1,17 @@
+{
+  "articles_before_deduplication": 268379,
+  "articles_after_deduplication": 240344,
+  "unique_texts": 368163,
+  "invalid_publications": 0,
+  "news_source_counts": {
+    "prepared_fnspid_benzinga": 146663,
+    "fnspid_external": 58654,
+    "public_yahoo_archive": 19117,
+    "ashraq_headlines": 15910
+  },
+  "duplicates_same_url_use_latest_eligibility": true,
+  "timezone_ambiguous_ashraq_next_session": true,
+  "headline_only_sources_not_discarded_for_missing_bodies": true,
+  "text_sha256": "60d32cd78caa8d9d7dd742ca800305d7b53f457678b9898f5d9935e11444322e",
+  "later_news_included": true
+}

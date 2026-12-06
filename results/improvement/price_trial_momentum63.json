@@ -1,0 +1,58 @@
+[
+  {
+    "name": "momentum63",
+    "family": "rule",
+    "field": "relative_63",
+    "sign": 1,
+    "horizon": 21,
+    "year": 2020,
+    "train_rows": 120036,
+    "rows": 12433,
+    "rank": 0.0881873783996357,
+    "top5_minus_middle10_pp": 4.8119345785431085,
+    "seconds": 1.2465427999850363,
+    "train_max_exit": "2019-12-31"
+  },
+  {
+    "name": "momentum63",
+    "family": "rule",
+    "field": "relative_63",
+    "sign": 1,
+    "horizon": 21,
+    "year": 2021,
+    "train_rows": 132448,
+    "rows": 12600,
+    "rank": 0.02272555775556976,
+    "top5_minus_middle10_pp": 0.9774073597519137,
+    "seconds": 1.2605888999532908,
+    "train_max_exit": "2020-12-31"
+  },
+  {
+    "name": "momentum63",
+    "family": "rule",
+    "field": "relative_63",
+    "sign": 1,
+    "horizon": 21,
+    "year": 2022,
+    "train_rows": 145048,
+    "rows": 12550,
+    "rank": -0.00041296518607441087,
+    "top5_minus_middle10_pp": 0.5643663133088045,
+    "seconds": 0.980197999975644,
+    "train_max_exit": "2021-12-31"
+  },
+  {
+    "name": "momentum63",
+    "family": "rule",
+    "field": "relative_63",
+    "sign": 1,
+    "horizon": 21,
+    "year": 2023,
+    "train_rows": 157598,
+    "rows": 12500,
+    "rank": -0.036167689783336905,
+    "top5_minus_middle10_pp": 1.515447921466363,
+    "seconds": 1.072261800058186,
+    "train_max_exit": "2022-12-30"
+  }
+]

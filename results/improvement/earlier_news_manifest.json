@@ -1,0 +1,17 @@
+{
+  "source": "FNSPID All_external.csv",
+  "source_url": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv",
+  "raw_bytes": 5731397037,
+  "extracted_sha256": "396a52c25f76ac37dc58f3b75474e1ae691aa1ef979b5cfc840f5567ca556cdc",
+  "alias_map": {
+    "FB": "META",
+    "GOOG": "GOOGL",
+    "BRK.B": "BRK-B",
+    "BRKB": "BRK-B",
+    "UTX": "RTX",
+    "RTN": "RTX"
+  },
+  "rows": 81220,
+  "parser": "DuckDB strict_mode=false; no ignore_errors",
+  "note": "This is an additional source, not proof of correct company relevance or as-of text."
+}

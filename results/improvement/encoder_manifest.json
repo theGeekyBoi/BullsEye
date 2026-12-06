@@ -1,0 +1,23 @@
+{
+  "encoders": [
+    {
+      "kind": "semantic",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "max_tokens": 192,
+      "text_rows": 368163,
+      "seconds": 262.79677679995075,
+      "output_sha256": "a91192725383d670486d31c4b29f9f59338529208b10f2ae005bca79131f7c01"
+    },
+    {
+      "kind": "sentiment",
+      "model": "ProsusAI/finbert",
+      "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+      "max_tokens": 192,
+      "text_rows": 368163,
+      "seconds": 1059.710420899908,
+      "output_sha256": "ec45d0bb50dcf8025a8ae475ce9797ddff438bf754fdd30dc3ec58a016160d7a"
+    }
+  ],
+  "text_sha256": "60d32cd78caa8d9d7dd742ca800305d7b53f457678b9898f5d9935e11444322e"
+}

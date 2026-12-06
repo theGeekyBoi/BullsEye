@@ -1,0 +1,58 @@
+[
+  {
+    "name": "hist_h21",
+    "family": "hist",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2020,
+    "train_rows": 60613,
+    "rows": 12433,
+    "rank": 0.028227073963232423,
+    "top5_minus_middle10_pp": 0.850339134203986,
+    "seconds": 2.096472500008531,
+    "train_max_exit": "2019-12-31"
+  },
+  {
+    "name": "hist_h21",
+    "family": "hist",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2021,
+    "train_rows": 60677,
+    "rows": 12600,
+    "rank": 0.030978238851893946,
+    "top5_minus_middle10_pp": -0.450925114956073,
+    "seconds": 3.426024300046265,
+    "train_max_exit": "2020-12-31"
+  },
+  {
+    "name": "hist_h21",
+    "family": "hist",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2022,
+    "train_rows": 60929,
+    "rows": 12550,
+    "rank": -0.16534397027649972,
+    "top5_minus_middle10_pp": -1.337198996530657,
+    "seconds": 3.2292622999520972,
+    "train_max_exit": "2021-12-31"
+  },
+  {
+    "name": "hist_h21",
+    "family": "hist",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2023,
+    "train_rows": 61180,
+    "rows": 12500,
+    "rank": -0.03244892199628283,
+    "top5_minus_middle10_pp": 0.26942186125134926,
+    "seconds": 2.0916738999076188,
+    "train_max_exit": "2022-12-30"
+  }
+]

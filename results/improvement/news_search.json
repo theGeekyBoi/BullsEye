@@ -1,0 +1,138 @@
+{
+  "specs": [
+    {
+      "name": "semantic_all_h5_a100",
+      "kind": "semantic",
+      "mode": "all",
+      "horizon": 5,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_all_h5_a1000",
+      "kind": "semantic",
+      "mode": "all",
+      "horizon": 5,
+      "alpha": 1000
+    },
+    {
+      "name": "semantic_all_h21_a100",
+      "kind": "semantic",
+      "mode": "all",
+      "horizon": 21,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_all_h21_a1000",
+      "kind": "semantic",
+      "mode": "all",
+      "horizon": 21,
+      "alpha": 1000
+    },
+    {
+      "name": "semantic_direct_h5_a100",
+      "kind": "semantic",
+      "mode": "direct",
+      "horizon": 5,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_direct_h5_a1000",
+      "kind": "semantic",
+      "mode": "direct",
+      "horizon": 5,
+      "alpha": 1000
+    },
+    {
+      "name": "semantic_direct_h21_a100",
+      "kind": "semantic",
+      "mode": "direct",
+      "horizon": 21,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_direct_h21_a1000",
+      "kind": "semantic",
+      "mode": "direct",
+      "horizon": 21,
+      "alpha": 1000
+    },
+    {
+      "name": "semantic_context_h5_a100",
+      "kind": "semantic",
+      "mode": "context",
+      "horizon": 5,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_context_h5_a1000",
+      "kind": "semantic",
+      "mode": "context",
+      "horizon": 5,
+      "alpha": 1000
+    },
+    {
+      "name": "semantic_context_h21_a100",
+      "kind": "semantic",
+      "mode": "context",
+      "horizon": 21,
+      "alpha": 100
+    },
+    {
+      "name": "semantic_context_h21_a1000",
+      "kind": "semantic",
+      "mode": "context",
+      "horizon": 21,
+      "alpha": 1000
+    },
+    {
+      "name": "sentiment_context_h5_a100",
+      "kind": "sentiment",
+      "mode": "context",
+      "horizon": 5,
+      "alpha": 100
+    },
+    {
+      "name": "sentiment_context_h5_a1000",
+      "kind": "sentiment",
+      "mode": "context",
+      "horizon": 5,
+      "alpha": 1000
+    },
+    {
+      "name": "sentiment_context_h21_a100",
+      "kind": "sentiment",
+      "mode": "context",
+      "horizon": 21,
+      "alpha": 100
+    },
+    {
+      "name": "sentiment_context_h21_a1000",
+      "kind": "sentiment",
+      "mode": "context",
+      "horizon": 21,
+      "alpha": 1000
+    },
+    {
+      "name": "tfidf_direct_h5",
+      "kind": "tfidf",
+      "mode": "direct",
+      "horizon": 5,
+      "alpha": 100
+    },
+    {
+      "name": "tfidf_direct_h21",
+      "kind": "tfidf",
+      "mode": "direct",
+      "horizon": 21,
+      "alpha": 100
+    }
+  ],
+  "folds": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "earlier_records_from_2010": true,
+  "confirmation_outcomes_used": false
+}

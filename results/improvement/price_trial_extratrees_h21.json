@@ -1,0 +1,58 @@
+[
+  {
+    "name": "extratrees_h21",
+    "family": "extra",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2020,
+    "train_rows": 60613,
+    "rows": 12433,
+    "rank": 0.06989925280457009,
+    "top5_minus_middle10_pp": 1.787651857926907,
+    "seconds": 7.894313900033012,
+    "train_max_exit": "2019-12-31"
+  },
+  {
+    "name": "extratrees_h21",
+    "family": "extra",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2021,
+    "train_rows": 60677,
+    "rows": 12600,
+    "rank": 0.040612816555193505,
+    "top5_minus_middle10_pp": -0.23903110356648613,
+    "seconds": 7.711533699999563,
+    "train_max_exit": "2020-12-31"
+  },
+  {
+    "name": "extratrees_h21",
+    "family": "extra",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2022,
+    "train_rows": 60929,
+    "rows": 12550,
+    "rank": -0.1542234980948901,
+    "top5_minus_middle10_pp": -1.7937835654146828,
+    "seconds": 7.686445500003174,
+    "train_max_exit": "2021-12-31"
+  },
+  {
+    "name": "extratrees_h21",
+    "family": "extra",
+    "horizon": 21,
+    "seed": 42,
+    "years": 5,
+    "year": 2023,
+    "train_rows": 61180,
+    "rows": 12500,
+    "rank": -0.01833441426181612,
+    "top5_minus_middle10_pp": 0.1727491306492028,
+    "seconds": 7.654001699993387,
+    "train_max_exit": "2022-12-30"
+  }
+]

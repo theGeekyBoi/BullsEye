@@ -1,0 +1,58 @@
+[
+  {
+    "name": "sentiment_context_h5_a1000",
+    "kind": "sentiment",
+    "mode": "context",
+    "horizon": 5,
+    "alpha": 1000,
+    "year": 2020,
+    "train_rows": 39524,
+    "rows": 9832,
+    "rank": -0.0272665748043104,
+    "top5_minus_middle10_pp": 0.21873999653175452,
+    "seconds": 0.14669939992018044,
+    "train_max_exit": "2019-12-31"
+  },
+  {
+    "name": "sentiment_context_h5_a1000",
+    "kind": "sentiment",
+    "mode": "context",
+    "horizon": 5,
+    "alpha": 1000,
+    "year": 2021,
+    "train_rows": 49478,
+    "rows": 9355,
+    "rank": -0.027870963167295565,
+    "top5_minus_middle10_pp": -0.37174235493230373,
+    "seconds": 0.14754689997062087,
+    "train_max_exit": "2020-12-31"
+  },
+  {
+    "name": "sentiment_context_h5_a1000",
+    "kind": "sentiment",
+    "mode": "context",
+    "horizon": 5,
+    "alpha": 1000,
+    "year": 2022,
+    "train_rows": 59007,
+    "rows": 9818,
+    "rank": -0.02447522338471801,
+    "top5_minus_middle10_pp": -0.31481998967530966,
+    "seconds": 0.16418239998165518,
+    "train_max_exit": "2021-12-31"
+  },
+  {
+    "name": "sentiment_context_h5_a1000",
+    "kind": "sentiment",
+    "mode": "context",
+    "horizon": 5,
+    "alpha": 1000,
+    "year": 2023,
+    "train_rows": 69015,
+    "rows": 10078,
+    "rank": -0.024522748313920702,
+    "top5_minus_middle10_pp": -0.11218231497726681,
+    "seconds": 0.1552753000287339,
+    "train_max_exit": "2022-12-30"
+  }
+]

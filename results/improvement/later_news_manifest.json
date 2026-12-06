@@ -1,0 +1,14 @@
+{
+  "dataset": "edaschau/financial_news",
+  "url": "https://huggingface.co/datasets/edaschau/financial_news",
+  "slice_start": 23238054531,
+  "slice_bytes": 1073741824,
+  "slice_sha256": "8fff56d17740a5f7ceb55e4c461447335f411b1430e3371877feae95c738ff89",
+  "complete_records": 179605,
+  "malformed_rows_skipped": 0,
+  "matched_company_articles": 20100,
+  "headlines_require_explicit_company_name": true,
+  "source_coverage_is_partial": true,
+  "dates_selected_by_coverage_only": true,
+  "dataset_revision": "321ec6a1673905bd2444c18992939ba1ab2e09b8"
+}
